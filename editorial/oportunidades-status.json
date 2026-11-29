@@ -1,7 +1,7 @@
 {
   "versao": "1.2.1",
-  "inicio": "2026-11-29T00:20:27-03:00",
-  "fim": "2026-11-29T00:21:59-03:00",
+  "inicio": "2026-11-29T09:41:41-03:00",
+  "fim": "2026-11-29T09:43:17-03:00",
   "consultas_airtable": 0,
   "queries": [
     {
@@ -62,10 +62,10 @@
     },
     {
       "query": "site:womanifs.com inscrição OR registration 2026 2027",
-      "resultados": 4,
+      "resultados": 0,
       "motores": {
         "duckduckgo": 0,
-        "bing_rss": 4
+        "bing_rss": 0
       }
     },
     {
@@ -167,11 +167,12 @@
     {
       "hub": "https://www.gov.br/esporte/pt-br/acoes-e-programas-1/acoes-e-programas",
       "resultados": 0,
-      "erro": "HTTPError:HTTP Error 401: "
+      "erro": "URLError:<urlopen error [Errno 104] Connection reset by peer>"
     },
     {
       "hub": "https://www.gov.br/esporte/pt-br/noticias",
-      "resultados": 6
+      "resultados": 0,
+      "erro": "URLError:<urlopen error [Errno 104] Connection reset by peer>"
     },
     {
       "hub": "https://fortaleza.ce.gov.br/noticias/categoria/esporte-e-lazer",
@@ -206,16 +207,18 @@
     }
   ],
   "urls_avaliadas": 40,
-  "oportunidades_validas_na_execucao": 45,
-  "adicionadas": 1,
-  "atualizadas": 44,
+  "oportunidades_validas_na_execucao": 40,
+  "adicionadas": 0,
+  "atualizadas": 3,
   "total_arquivo": 104,
   "erros": [
-    "hub:https://www.gov.br/esporte/pt-br/acoes-e-programas-1/acoes-e-programas:HTTPError:HTTP Error 401: ",
+    "hub:https://www.gov.br/esporte/pt-br/acoes-e-programas-1/acoes-e-programas:URLError:<urlopen error [Errno 104] Connection reset by peer>",
+    "hub:https://www.gov.br/esporte/pt-br/noticias:URLError:<urlopen error [Errno 104] Connection reset by peer>",
     "hub:https://prefeitura.pbh.gov.br/esportes:HTTPError:HTTP Error 404: Not Found",
     "hub:https://cepe.usp.br/courses/:HTTPError:HTTP Error 500: Internal Server Error",
     "hub:https://www.guiafutfem.com.br/eventos/29-11-2026/28-04-2027:HTTPError:HTTP Error 403: Forbidden",
-    "page:https://www.cbf.com.br/cbfacademy/pt-br/cursos/73-caracteristicas-do-treinamento-do-futebol-feminino-no-brasil:URLError:<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)>"
+    "page:https://www.cbf.com.br/cbfacademy/pt-br/cursos/73-caracteristicas-do-treinamento-do-futebol-feminino-no-brasil:HTTPError:HTTP Error 404: Not Found",
+    "page:https://sp156.prefeitura.sp.gov.br/portal/servicos/informacao?t=1353&conteudo=932:HTTPError:HTTP Error 403: Forbidden"
   ],
   "isolamento": {
     "noticias": "inalterado",
