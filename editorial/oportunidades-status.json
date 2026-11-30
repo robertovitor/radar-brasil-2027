@@ -1,7 +1,7 @@
 {
   "versao": "1.2.1",
-  "inicio": "2026-11-29T17:58:28-03:00",
-  "fim": "2026-11-29T18:00:10-03:00",
+  "inicio": "2026-11-30T00:00:39-03:00",
+  "fim": "2026-11-30T00:02:29-03:00",
   "consultas_airtable": 0,
   "queries": [
     {
@@ -30,34 +30,34 @@
     },
     {
       "query": "\"futebol feminino\" curso inscrições Brasil 2026 2027",
-      "resultados": 1,
+      "resultados": 0,
       "motores": {
         "duckduckgo": 0,
-        "bing_rss": 1
+        "bing_rss": 0
       }
     },
     {
       "query": "\"futebol feminino\" summit congresso workshop inscrições Brasil 2026 2027",
-      "resultados": 1,
+      "resultados": 0,
       "motores": {
         "duckduckgo": 0,
-        "bing_rss": 1
+        "bing_rss": 0
       }
     },
     {
       "query": "site:sympla.com.br \"futebol feminino\" curso OR workshop OR congresso OR summit 2026 2027",
-      "resultados": 1,
+      "resultados": 0,
       "motores": {
         "duckduckgo": 0,
-        "bing_rss": 1
+        "bing_rss": 0
       }
     },
     {
       "query": "site:eventbrite.com.br \"futebol feminino\" curso OR workshop OR congresso 2026 2027",
-      "resultados": 1,
+      "resultados": 0,
       "motores": {
         "duckduckgo": 0,
-        "bing_rss": 1
+        "bing_rss": 0
       }
     },
     {
@@ -70,42 +70,42 @@
     },
     {
       "query": "site:gov.br/esporte \"futebol feminino\" inscrição OR curso OR capacitação OR edital 2026 2027",
-      "resultados": 1,
+      "resultados": 0,
       "motores": {
         "duckduckgo": 0,
-        "bing_rss": 1
+        "bing_rss": 0
       }
     },
     {
       "query": "\"futebol feminino\" inscrições \"São Paulo\" OR Fortaleza OR \"Belo Horizonte\" 2026 2027",
-      "resultados": 1,
+      "resultados": 0,
       "motores": {
         "duckduckgo": 0,
-        "bing_rss": 1
+        "bing_rss": 0
       }
     },
     {
       "query": "\"futebol feminino\" inscrições Recife OR Salvador OR \"Porto Alegre\" OR Brasília 2026 2027",
-      "resultados": 1,
+      "resultados": 0,
       "motores": {
         "duckduckgo": 0,
-        "bing_rss": 1
+        "bing_rss": 0
       }
     },
     {
       "query": "site:fferj.com.br \"futebol feminino\" inscrição OR curso OR workshop 2026 2027",
-      "resultados": 1,
+      "resultados": 0,
       "motores": {
         "duckduckgo": 0,
-        "bing_rss": 1
+        "bing_rss": 0
       }
     },
     {
       "query": "site:fpf.org.br \"futebol feminino\" inscrição OR curso OR workshop 2026 2027",
-      "resultados": 1,
+      "resultados": 0,
       "motores": {
         "duckduckgo": 0,
-        "bing_rss": 1
+        "bing_rss": 0
       }
     }
   ],
@@ -201,7 +201,7 @@
       "erro": "HTTPError:HTTP Error 500: Internal Server Error"
     },
     {
-      "hub": "https://www.guiafutfem.com.br/eventos/29-11-2026/28-04-2027",
+      "hub": "https://www.guiafutfem.com.br/eventos/30-11-2026/29-04-2027",
       "resultados": 0,
       "erro": "HTTPError:HTTP Error 403: Forbidden"
     }
@@ -209,14 +209,14 @@
   "urls_avaliadas": 40,
   "oportunidades_validas_na_execucao": 40,
   "adicionadas": 0,
-  "atualizadas": 3,
+  "atualizadas": 40,
   "total_arquivo": 104,
   "erros": [
     "hub:https://www.gov.br/esporte/pt-br/acoes-e-programas-1/acoes-e-programas:URLError:<urlopen error [Errno 104] Connection reset by peer>",
     "hub:https://www.gov.br/esporte/pt-br/noticias:URLError:<urlopen error [Errno 104] Connection reset by peer>",
     "hub:https://prefeitura.pbh.gov.br/esportes:HTTPError:HTTP Error 404: Not Found",
     "hub:https://cepe.usp.br/courses/:HTTPError:HTTP Error 500: Internal Server Error",
-    "hub:https://www.guiafutfem.com.br/eventos/29-11-2026/28-04-2027:HTTPError:HTTP Error 403: Forbidden",
+    "hub:https://www.guiafutfem.com.br/eventos/30-11-2026/29-04-2027:HTTPError:HTTP Error 403: Forbidden",
     "page:https://www.cbf.com.br/cbfacademy/pt-br/cursos/73-caracteristicas-do-treinamento-do-futebol-feminino-no-brasil:HTTPError:HTTP Error 404: Not Found",
     "page:https://sp156.prefeitura.sp.gov.br/portal/servicos/informacao?t=1353&conteudo=932:HTTPError:HTTP Error 403: Forbidden"
   ],
