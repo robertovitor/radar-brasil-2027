@@ -1,7 +1,7 @@
 {
   "versao": "1.2.1",
-  "inicio": "2026-12-01T02:11:51-03:00",
-  "fim": "2026-12-01T02:12:59-03:00",
+  "inicio": "2026-12-01T21:28:45-03:00",
+  "fim": "2026-12-01T21:30:25-03:00",
   "consultas_airtable": 0,
   "queries": [
     {
@@ -188,7 +188,7 @@
     {
       "hub": "https://prefeitura.pbh.gov.br/esportes",
       "resultados": 0,
-      "erro": "HTTPError:HTTP Error 404: Not Found"
+      "erro": "TimeoutError:The read operation timed out"
     },
     {
       "hub": "https://www.futebolpaulista.com.br/Noticias",
@@ -208,11 +208,11 @@
   "urls_avaliadas": 40,
   "oportunidades_validas_na_execucao": 44,
   "adicionadas": 1,
-  "atualizadas": 43,
-  "total_arquivo": 105,
+  "atualizadas": 4,
+  "total_arquivo": 106,
   "erros": [
     "hub:https://www.gov.br/esporte/pt-br/acoes-e-programas-1/acoes-e-programas:HTTPError:HTTP Error 401: ",
-    "hub:https://prefeitura.pbh.gov.br/esportes:HTTPError:HTTP Error 404: Not Found",
+    "hub:https://prefeitura.pbh.gov.br/esportes:TimeoutError:The read operation timed out",
     "hub:https://cepe.usp.br/courses/:HTTPError:HTTP Error 500: Internal Server Error",
     "hub:https://www.guiafutfem.com.br/eventos/01-12-2026/30-04-2027:HTTPError:HTTP Error 403: Forbidden",
     "page:https://www.cbf.com.br/cbfacademy/pt-br/cursos/73-caracteristicas-do-treinamento-do-futebol-feminino-no-brasil:HTTPError:HTTP Error 404: Not Found"
