@@ -164,13 +164,26 @@ def queued_today(day_key):
              str(r.get("fields", {}).get("Chave") or "")) for r in rows}
 
 
+
+
+def clean_public_text(value):
+    """Remove observações internas de descoberta dos e-mails enviados aos assinantes."""
+    text = str(value or "").strip()
+    patterns = (
+        r"(?i)(?:[.;,]\\s*)?descoberta via google news\\s*;?\\s*url editorial direta não resolvida(?: automaticamente| diretamente)?\\.?",
+        r"(?i)(?:[.;,]\\s*)?url editorial direta não resolvida(?: automaticamente| diretamente)?\\.?",
+    )
+    for pattern in patterns:
+        text = re.sub(pattern, "", text).strip()
+    return re.sub(r"\\s+([.,;:])", r"\\1", text).strip(" ;.,")
+
 def digest_body(events, news):
     lines = ["Olá! Este é o resumo diário do Radar Brasil 2027.", ""]
     if news:
         lines += ["NOTÍCIAS", ""]
         for item in news:
             lines.append("• " + str(item.get("Titulo") or "Notícia").strip())
-            summary = str(item.get("Resumo") or "").strip()
+            summary = clean_public_text(item.get("Resumo"))
             if summary:
                 lines.append(summary)
             source = str(item.get("Veiculo") or "").strip()
@@ -195,7 +208,7 @@ def digest_body(events, news):
             ) if x)
             if place:
                 lines.append("Local: " + place)
-            summary = str(item.get("Observacoes") or item.get("Resumo") or "").strip()
+            summary = clean_public_text(item.get("Observacoes") or item.get("Resumo"))
             if summary:
                 lines.append(summary)
             link = str(item.get("Link") or item.get("Fonte") or "").strip()
