@@ -131,6 +131,19 @@ def clean_public_text(value):
     return re.sub(r"\s+([.,;:])", r"\1", text).strip(" ;.,")
 
 
+def remove_embedded_source_lines(value):
+    """Remove fontes já embutidas no resumo; a legenda adiciona uma fonte única no rodapé."""
+    text = str(value or "")
+    kept = []
+    for line in text.splitlines():
+        if re.match(r"^\s*(?:[-*•]\s*)?fonte\s*:", line, flags=re.I):
+            continue
+        kept.append(line)
+    text = "\n".join(kept)
+    text = re.sub(r"\n{3,}", "\n\n", text)
+    return clean_public_text(text)
+
+
 PT_MONTHS={
     'janeiro':1,'fevereiro':2,'marco':3,'março':3,'abril':4,'maio':5,'junho':6,
     'julho':7,'agosto':8,'setembro':9,'outubro':10,'novembro':11,'dezembro':12,
@@ -474,7 +487,7 @@ def candidates(events,news,opportunities,published,pending,prior_titles=()):
             continue
         if title and d and d<=today_brt and key not in published and not base(x) and radar_content_ok(x) and not any(duplicate_title(title,old) for old in prior_titles):
             subtitle=(clean(x.get('Veiculo')) or 'Radar Brasil 2027')+' • '+d.strftime('%d/%m/%Y')
-            summary=clean_public_text(x.get('Resumo'))
+            summary=remove_embedded_source_lines(x.get('Resumo'))
             art_title=art_title_pt('noticia',title,summary=summary)
             instagram_title=art_title if art_title != title else title
             # A trava final analisa o título da legenda, que pode ter sido traduzido.
