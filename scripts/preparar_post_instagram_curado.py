@@ -119,6 +119,18 @@ def date(v):
     try:return dt.date.fromisoformat(clean(v)[:10])
     except:return None
 
+def clean_public_text(value):
+    """Remove metadados técnicos de descoberta antes de exibir conteúdo ao público."""
+    text = clean(value)
+    patterns = (
+        r"(?i)(?:[.;,]\\s*)?descoberta via google news\\s*;?\\s*url editorial direta não resolvida(?: automaticamente| diretamente)?\\.?",
+        r"(?i)(?:[.;,]\\s*)?url editorial direta não resolvida(?: automaticamente| diretamente)?\\.?",
+    )
+    for pattern in patterns:
+        text = re.sub(pattern, "", text).strip()
+    return re.sub(r"\\s+([.,;:])", r"\\1", text).strip(" ;.,")
+
+
 PT_MONTHS={
     'janeiro':1,'fevereiro':2,'marco':3,'março':3,'abril':4,'maio':5,'junho':6,
     'julho':7,'agosto':8,'setembro':9,'outubro':10,'novembro':11,'dezembro':12,
@@ -450,7 +462,7 @@ def candidates(events,news,opportunities,published,pending,prior_titles=()):
             subtitle=(clean(x.get('DataBR')) or d.strftime('%d/%m/%Y'))+' • '+(place or 'Local a definir')
             search_context=' '.join(filter(None,[title,clean(x.get('Cidade')),clean(x.get('UF')),clean(x.get('Local')),clean(x.get('Organizador'))]))
             event_date=clean(x.get('DataBR')) or d.strftime('%d/%m/%Y')
-            out.append(dict(key=key,title=title,art_title=title,date=d,type='evento',subtitle=subtitle,search_context=search_context,visual_places=place,display_date=event_date,display_place=place or 'Local a definir',caption=f"📅 {title}\n\nQuando: {event_date}\nOnde: {place or 'Local a definir'}\n\n{clean(x.get('Observacoes'))}\n\nFonte: {clean(x.get('Organizador')) or 'Radar Brasil 2027'}\n\n#RadarBrasil2027 #MundialFeminino2027 #FutebolFeminino\n\nSaiba mais pelo link da Bio"))
+            out.append(dict(key=key,title=title,art_title=title,date=d,type='evento',subtitle=subtitle,search_context=search_context,visual_places=place,display_date=event_date,display_place=place or 'Local a definir',caption=f"📅 {title}\n\nQuando: {event_date}\nOnde: {place or 'Local a definir'}\n\n{clean_public_text(x.get('Observacoes'))}\n\nFonte: {clean(x.get('Organizador')) or 'Radar Brasil 2027'}\n\n#RadarBrasil2027 #MundialFeminino2027 #FutebolFeminino\n\nSaiba mais pelo link da Bio"))
     for x in news:
         title=clean(x.get('Titulo')); d=date(x.get('Data')); key='instagram:noticia:'+clean(x.get('Link') or title).casefold()
         stale_date,stale_reason=stale_operational_date('noticia',x,today_brt,d)
@@ -462,7 +474,7 @@ def candidates(events,news,opportunities,published,pending,prior_titles=()):
             continue
         if title and d and d<=today_brt and key not in published and not base(x) and radar_content_ok(x) and not any(duplicate_title(title,old) for old in prior_titles):
             subtitle=(clean(x.get('Veiculo')) or 'Radar Brasil 2027')+' • '+d.strftime('%d/%m/%Y')
-            summary=clean(x.get('Resumo'))
+            summary=clean_public_text(x.get('Resumo'))
             art_title=art_title_pt('noticia',title,summary=summary)
             instagram_title=art_title if art_title != title else title
             # A trava final analisa o título da legenda, que pode ter sido traduzido.
