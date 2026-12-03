@@ -123,12 +123,12 @@ def clean_public_text(value):
     """Remove metadados técnicos de descoberta antes de exibir conteúdo ao público."""
     text = clean(value)
     patterns = (
-        r"(?i)(?:[.;,]\\s*)?descoberta via google news\\s*;?\\s*url editorial direta não resolvida(?: automaticamente| diretamente)?\\.?",
-        r"(?i)(?:[.;,]\\s*)?url editorial direta não resolvida(?: automaticamente| diretamente)?\\.?",
+        r"(?i)(?:[.;,]\s*)?descoberta via google news\s*;?\s*url editorial direta não resolvida(?: automaticamente| diretamente)?\.?",
+        r"(?i)(?:[.;,]\s*)?url editorial direta não resolvida(?: automaticamente| diretamente)?\.?",
     )
     for pattern in patterns:
         text = re.sub(pattern, "", text).strip()
-    return re.sub(r"\\s+([.,;:])", r"\\1", text).strip(" ;.,")
+    return re.sub(r"\s+([.,;:])", r"\1", text).strip(" ;.,")
 
 
 PT_MONTHS={
