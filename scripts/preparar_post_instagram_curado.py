@@ -506,7 +506,7 @@ def candidates(events,news,opportunities,published,pending,prior_titles=()):
         where=' • '.join(v for v in (modality,reach) if v)
         deadline_text='Prazo: '+deadline.strftime('%d/%m/%Y') if deadline else 'Inscrições abertas'
         subtitle=' • '.join(v for v in (category,organization) if v)
-        summary=clean(x.get('Resumo'))
+        summary=clean_public_text(x.get('Resumo'))
         art_title=art_title_pt('oportunidade',title,summary=summary,organization=organization,category=category)
         instagram_title=art_title if art_title != title else title
         # Falha fechada antes de reservar a publicação: não deixar títulos
