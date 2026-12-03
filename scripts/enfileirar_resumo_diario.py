@@ -170,12 +170,12 @@ def clean_public_text(value):
     """Remove observações internas de descoberta dos e-mails enviados aos assinantes."""
     text = str(value or "").strip()
     patterns = (
-        r"(?i)(?:[.;,]\\s*)?descoberta via google news\\s*;?\\s*url editorial direta não resolvida(?: automaticamente| diretamente)?\\.?",
-        r"(?i)(?:[.;,]\\s*)?url editorial direta não resolvida(?: automaticamente| diretamente)?\\.?",
+        r"(?i)(?:[.;,]\s*)?descoberta via google news\s*;?\s*url editorial direta não resolvida(?: automaticamente| diretamente)?\.?",
+        r"(?i)(?:[.;,]\s*)?url editorial direta não resolvida(?: automaticamente| diretamente)?\.?",
     )
     for pattern in patterns:
         text = re.sub(pattern, "", text).strip()
-    return re.sub(r"\\s+([.,;:])", r"\\1", text).strip(" ;.,")
+    return re.sub(r"\s+([.,;:])", r"\1", text).strip(" ;.,")
 
 def digest_body(events, news):
     lines = ["Olá! Este é o resumo diário do Radar Brasil 2027.", ""]
