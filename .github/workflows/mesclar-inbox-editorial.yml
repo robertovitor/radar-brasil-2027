@@ -1,10 +1,14 @@
 name: Mesclar inbox editorial
 
 on:
-  # Executor principal :00 + recuperação direta :03.
+  # Consumo após cada pesquisa + duas salvaguardas horárias fora do pico :00.
   schedule:
-    - cron: "0 * * * *"
-    - cron: "3 * * * *"
+    - cron: "31 * * * *"
+    - cron: "43 * * * *"
+  workflow_run:
+    workflows: ["Pesquisa editorial Radar"]
+    types: [completed]
+    branches: [main]
   workflow_dispatch:
   push:
     branches: [main]
@@ -43,7 +47,14 @@ jobs:
           recovery=false
           schedule_expr="${{ github.event.schedule || '' }}"
 
-          if [ "${{ github.event_name }}" = "schedule" ]; then
+          if [ "${{ github.event_name }}" = "workflow_run" ]; then
+            upstream_conclusion="${{ github.event.workflow_run.conclusion }}"
+            echo "merge_upstream_workflow=Pesquisa editorial Radar"
+            echo "merge_upstream_conclusion=$upstream_conclusion"
+            if [ "$upstream_conclusion" != "success" ]; then
+              should_run=false
+            fi
+          elif [ "${{ github.event_name }}" = "schedule" ]; then
             hour_start="$(date -u +%Y-%m-%dT%H:00:00Z)"
             runs="$(gh run list --repo "$GH_REPO" --workflow mesclar-inbox-editorial.yml --event schedule --limit 12 --json databaseId,createdAt,status,conclusion,event)"
             other="$(echo "$runs" | jq -c --argjson current "$CURRENT_RUN_ID" --arg hour "$hour_start" '
@@ -76,6 +87,7 @@ jobs:
           echo "recovery=$recovery" >> "$GITHUB_OUTPUT"
           echo "merge_schedule_expression=$schedule_expr"
           echo "merge_recovery=$recovery"
+          echo "merge_trigger_event=${{ github.event_name }}"
 
       - uses: actions/setup-python@v5
         if: steps.gate.outputs.should_run == 'true'
