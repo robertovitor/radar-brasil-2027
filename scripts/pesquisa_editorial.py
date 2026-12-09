@@ -76,8 +76,34 @@ def request_bytes(url, headers=None, timeout=25):
     h={'User-Agent':UA}
     if headers: h.update(headers)
     req=urllib.request.Request(url,headers=h)
-    with urllib.request.urlopen(req,timeout=timeout) as r:
-        return r.read(), r.geturl(), dict(r.headers)
+    host=(urllib.parse.urlparse(url).hostname or '').casefold()
+    # O GDELT já possui retry próprio em gdelt_candidates(); evita retries
+    # aninhados. Para as demais fontes públicas, respeita Retry-After e aplica
+    # até duas novas tentativas somente em HTTP 429.
+    max_attempts=1 if host.endswith('gdeltproject.org') else 3
+    for attempt in range(max_attempts):
+        try:
+            with urllib.request.urlopen(req,timeout=timeout) as r:
+                return r.read(), r.geturl(), dict(r.headers)
+        except urllib.error.HTTPError as exc:
+            if exc.code != 429 or attempt >= max_attempts-1:
+                raise
+            retry_after=str(exc.headers.get('Retry-After','')).strip()
+            wait=None
+            if retry_after:
+                try:
+                    wait=max(1.0,float(retry_after))
+                except ValueError:
+                    try:
+                        wait=max(1.0,(parsedate_to_datetime(retry_after)-datetime.now(timezone.utc)).total_seconds())
+                    except Exception:
+                        wait=None
+            if wait is None:
+                wait=5*(2**attempt)
+            wait=min(wait,30)
+            print(f'http_429_retry=1|host={host}|attempt={attempt+1}|wait_seconds={int(wait)}')
+            time.sleep(wait)
+    raise RuntimeError('HTTP 429 retries exhausted')
 
 def request_json(url, method='GET', payload=None):
     host = (urllib.parse.urlparse(url).hostname or '').casefold()
@@ -312,15 +338,16 @@ def gdelt_candidates():
                     except Exception:
                         wait=None
             if wait is None:
-                wait=8*(2**attempt)
-            wait=min(wait,45)
+                # Aumenta a janela entre tentativas para reduzir nova rajada no GDELT.
+                wait=30*(2**attempt)
+            wait=min(wait,90)
             print(f'gdelt_rate_limited_retry={attempt+1}|wait_seconds={int(wait)}|retry_after={bool(retry_after)}')
             time.sleep(wait)
         except Exception as exc:
             print(f'gdelt_request_failed=1|error={type(exc).__name__}|attempt={attempt+1}')
             if attempt >= 2:
                 raise
-            wait=8*(2**attempt)
+            wait=30*(2**attempt)
             print(f'gdelt_retry={attempt+1}|wait_seconds={wait}')
             time.sleep(wait)
     if data is None:
