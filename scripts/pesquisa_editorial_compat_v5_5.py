@@ -1255,7 +1255,20 @@ def _event_agenda_rss_candidates():
         '"Copa do Mundo Feminina 2027" (Petrobras OR patrocinador OR marca) (evento OR ativação OR exposição)',
     )
     out=[]; seen=set(); fetched=0; resolved=0
-    for query in queries:
+    # O resolver legado de notícias possui orçamento global próprio. Isolamos
+    # temporariamente os contadores para que a pesquisa de eventos tenha uma
+    # cota pequena e independente, restaurando-os ao final sem alterar notícias.
+    resolver=v54.v2
+    counter_names=('_fallback_searches','_fallback_validations','_missing_title_fetches')
+    saved_counters={name:getattr(resolver,name,None) for name in counter_names}
+    for name in counter_names:
+        if hasattr(resolver,name): setattr(resolver,name,0)
+    event_signals=('sorteio','workshop','fan festival','fan zone','festival','evento',
+                   'exposicao','exibição','ativacao','ativação','tour','lancamento',
+                   'lançamento','cerimonia','cerimônia','encontro','fan zone')
+    resolve_attempts=0
+    try:
+      for query in queries:
         rss_url='https://news.google.com/rss/search?'+urllib.parse.urlencode({
             'q':query,'hl':'pt-BR','gl':'BR','ceid':'BR:pt-419'
         })
@@ -1264,6 +1277,11 @@ def _event_agenda_rss_candidates():
             root=pe.ET.fromstring(data); fetched+=1
             for item in root.findall('.//item')[:12]:
                 title=(item.findtext('title') or '').strip()
+                if not any(pe.norm(term) in pe.norm(title) for term in event_signals):
+                    continue
+                if resolve_attempts>=12:
+                    break
+                resolve_attempts+=1
                 link=(item.findtext('link') or '').strip()
                 pub=(item.findtext('pubDate') or '').strip()
                 source_el=item.find('source')
@@ -1305,7 +1323,10 @@ def _event_agenda_rss_candidates():
                 })
         except Exception as exc:
             print(f'event_agenda_rss_warning={type(exc).__name__}:{exc}')
-    print(f'event_agenda_search_queries={len(queries)}|feeds_ok={fetched}|candidates={len(out)}|direct_urls={resolved}')
+    finally:
+        for name,value in saved_counters.items():
+            if value is not None: setattr(resolver,name,value)
+    print(f'event_agenda_search_queries={len(queries)}|feeds_ok={fetched}|resolve_attempts={resolve_attempts}|candidates={len(out)}|direct_urls={resolved}')
     return out
 
 def rss_candidates_v55():
