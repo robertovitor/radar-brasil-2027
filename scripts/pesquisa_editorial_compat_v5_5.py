@@ -1276,7 +1276,7 @@ def _event_agenda_rss_candidates():
                 seen.add(key)
                 direct=''
                 try:
-                    direct=v54.compat.resolve_google_news(link) or ''
+                    direct=v54.v2.resolve_google_news_v2(link,title,source) or ''
                 except Exception:
                     direct=''
                 if not direct:
