@@ -1240,127 +1240,13 @@ def _events_from_candidates(candidates):
                 print(f'official_event_extracted={date}|{city}|{venue}|origin={origin}|time={event_time or "unknown"}')
     return out
 
-def _event_agenda_rss_candidates():
-    """Busca editorial independente para agendas e ativações nas cidades-sede.
-
-    Estes resultados alimentam EXCLUSIVAMENTE a extração de eventos. Não entram
-    no conjunto RSS de notícias, não alteram os critérios de notícias e não
-    ampliam a lista global de domínios confiáveis.
-    """
-    queries = (
-        '"Copa do Mundo Feminina 2027" (evento OR agenda OR programação OR festival OR exposição OR ativação) (FIFA OR CBF OR prefeitura)',
-        '"Copa Feminina 2027" (fan festival OR fan zone OR evento OR ativação OR exposição) Brasil',
-        '"Copa Feminina 2027" (evento OR programação OR festival OR exposição) (São Paulo OR Rio de Janeiro OR Brasília OR Belo Horizonte)',
-        '"Copa Feminina 2027" (evento OR programação OR festival OR exposição) (Porto Alegre OR Recife OR Salvador OR Fortaleza)',
-        '"Copa do Mundo Feminina 2027" (Petrobras OR patrocinador OR marca) (evento OR ativação OR exposição)',
-    )
-    out=[]; seen=set(); fetched=0; resolved=0
-    # O resolver legado de notícias possui orçamento global próprio. Isolamos
-    # temporariamente os contadores para que a pesquisa de eventos tenha uma
-    # cota pequena e independente, restaurando-os ao final sem alterar notícias.
-    resolver=v54.v2
-    counter_names=('_fallback_searches','_fallback_validations','_missing_title_fetches')
-    saved_counters={name:getattr(resolver,name,None) for name in counter_names}
-    for name in counter_names:
-        if hasattr(resolver,name): setattr(resolver,name,0)
-    event_signals=('sorteio','workshop','fan festival','fan zone','festival','evento',
-                   'exposicao','exibição','ativacao','ativação','tour','lancamento',
-                   'lançamento','cerimonia','cerimônia','encontro','fan zone')
-    resolve_attempts=0
-    try:
-      for query in queries:
-        rss_url='https://news.google.com/rss/search?'+urllib.parse.urlencode({
-            'q':query,'hl':'pt-BR','gl':'BR','ceid':'BR:pt-419'
-        })
-        try:
-            data,_,_=pe.request_bytes(rss_url,timeout=12)
-            root=pe.ET.fromstring(data); fetched+=1
-            for item in root.findall('.//item')[:12]:
-                title=(item.findtext('title') or '').strip()
-                if not any(pe.norm(term) in pe.norm(title) for term in event_signals):
-                    continue
-                if resolve_attempts>=12:
-                    break
-                resolve_attempts+=1
-                link=(item.findtext('link') or '').strip()
-                pub=(item.findtext('pubDate') or '').strip()
-                source_el=item.find('source')
-                source=(source_el.text or '').strip() if source_el is not None else ''
-                domain=v54.v2._source_domain(source)
-                if not title or not link or not domain or not pe.trusted_url('https://'+domain+'/'):
-                    continue
-                key=(pe.norm(title),domain)
-                if key in seen: continue
-                seen.add(key)
-                direct=''
-                try:
-                    direct=v54.v2.resolve_google_news_v2(link,title,source) or ''
-                except Exception:
-                    direct=''
-                if not direct:
-                    try:
-                        response_bytes,final_url,_=pe.request_bytes(link,timeout=10)
-                        parsed=urllib.parse.urlparse(final_url)
-                        if (parsed.scheme=='https' and pe.trusted_url(final_url)
-                                and _same_publisher(final_url,domain)):
-                            direct=final_url
-                        else:
-                            direct=_resolve_google_news_from_html(
-                                response_bytes,final_url,domain,title
-                            )
-                    except Exception:
-                        pass
-                if not direct:
-                    # Último recurso independente do orçamento do Google News:
-                    # busca o título exato dentro do domínio declarado e só aceita
-                    # uma página HTTPS do mesmo veículo com conteúdo correspondente.
-                    try:
-                        for href in _trusted_search_results(f'"{title}" site:{domain}')[:4]:
-                            if not _same_publisher(href,domain):
-                                continue
-                            excerpt,final_url=pe.fetch_article_excerpt(href)
-                            page_title=v54.v5._page_title(
-                                pe.request_bytes(href,timeout=10)[0][:500000].decode('utf-8','ignore')
-                            ) if excerpt else ''
-                            title_tokens={t for t in pe.norm(title).split() if len(t)>3}
-                            page_tokens={t for t in pe.norm(page_title+' '+excerpt).split() if len(t)>3}
-                            overlap=len(title_tokens & page_tokens)/max(1,len(title_tokens))
-                            if (excerpt and pe.trusted_url(final_url) and _same_publisher(final_url,domain)
-                                    and overlap>=0.25 and pe.article_is_relevant(title,excerpt)):
-                                direct=final_url
-                                break
-                    except Exception as exc:
-                        print(f'event_agenda_direct_search_warning={type(exc).__name__}')
-                if not direct or not pe.trusted_url(direct) or not _same_publisher(direct,domain):
-                    print(f'event_agenda_source_unresolved={domain}|{title[:120]}')
-                    continue
-                resolved+=1
-                out.append({
-                    'origin':'event-agenda-discovery',
-                    'title':title,'url':direct,'pub':pub,'source':source,
-                    'trusted_source_domain':domain
-                })
-        except Exception as exc:
-            print(f'event_agenda_rss_warning={type(exc).__name__}:{exc}')
-    finally:
-        for name,value in saved_counters.items():
-            if value is not None: setattr(resolver,name,value)
-    print(f'event_agenda_search_queries={len(queries)}|feeds_ok={fetched}|resolve_attempts={resolve_attempts}|candidates={len(out)}|direct_urls={resolved}')
-    return out
-
 def rss_candidates_v55():
-    primary=_primary_cbf_candidates(); wifs=_wifs_event_candidates(); rss=_original_rss_candidates()
-    signals=_trusted_news_event_candidates(rss); cbf_fallback=_cbf_known_event_fallback_candidates(rss)
-    cbf_semantic=_cbf_semantic_schedule_candidates(rss); convocations=_convocation_events_from_rss(rss)
-    known_news=_recent_known_news_event_candidates()
-    # Descoberta adicional isolada: não mistura estes resultados à fila de notícias.
-    agenda_rss=_event_agenda_rss_candidates()
-    future_events=_future_events_from_news(rss+known_news+agenda_rss)
+    primary=_primary_cbf_candidates(); wifs=_wifs_event_candidates(); rss=_original_rss_candidates(); signals=_trusted_news_event_candidates(rss); cbf_fallback=_cbf_known_event_fallback_candidates(rss); cbf_semantic=_cbf_semantic_schedule_candidates(rss); convocations=_convocation_events_from_rss(rss); known_news=_recent_known_news_event_candidates(); future_events=_future_events_from_news(rss+known_news)
+    # A extração é 1 fonte -> 0..N eventos. Notícia e eventos continuam com
+    # deduplicação independente; reconhecer uma notícia nunca consome os eventos.
     pe._v55_official_events=_events_from_candidates(primary+wifs+signals+cbf_fallback+cbf_semantic+convocations+future_events)
-    print(f'event_pipeline_summary=primary:{len(primary)}|wifs:{len(wifs)}|agenda_rss:{len(agenda_rss)}|future_extracted:{len(future_events)}|materialized:{len(pe._v55_official_events)}')
-    # Notícias mantêm exatamente o conjunto RSS original e seus filtros atuais.
     return primary+rss
-pe.rss_candidates=rss_candidates_v55
+
 
 # Resolver conservador adicional: quando Google News e GDELT trazem o MESMO
 # título e a mesma fonte confiável, prefere a URL editorial direta do GDELT.
