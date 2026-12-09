@@ -1269,10 +1269,10 @@ def _discover_events_from_rss(rss):
 
 
 def rss_candidates_v55():
-    rss = _original_rss_candidates()
-    _discover_events_from_rss(rss)
-    # Compatibilidade: não adiciona páginas de eventos ao conjunto de notícias.
-    return rss
+    # Mantém a coleta de notícias sem efeitos colaterais na trilha de eventos.
+    # A descoberta independente é executada uma única vez em public_research_v56,
+    # após a preparação/resolução das URLs da mesma coleta.
+    return _original_rss_candidates()
 
 
 # Resolver conservador adicional: quando Google News e GDELT trazem o MESMO
