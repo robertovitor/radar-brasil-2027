@@ -1033,6 +1033,9 @@ def _future_events_from_news(rss):
     generic_types=(
         (r'fan\s+festival','Fan Festival'),
         (r'fan\s+zone','Fan Zone'),
+        (r'sorteio','Sorteio'),
+        (r'exibi[cç][aã]o','Exibição'),
+        (r'tour','Tour'),
         (r'workshop','Workshop'),
         (r'semin[aá]rio','Seminário'),
         (r'congresso','Congresso'),
@@ -1104,7 +1107,7 @@ def _future_events_from_news(rss):
                     type_match=pattern; category=label; break
             if not type_match:
                 print(f'future_event_ambiguous_type={date}|{title[:140]}'); continue
-            name_match=re.search(r'(?is)\b(?:fan\s+festival|fan\s+zone|workshop|semin[aá]rio|congresso|palestra|feira|festival|torneio|jogo|encontro|ativa[cç][aã]o)\b[^.;\n]{0,180}',evidence)
+            name_match=re.search(r'(?is)\b(?:fan\s+festival|fan\s+zone|sorteio|exibi[cç][aã]o|tour|workshop|semin[aá]rio|congresso|palestra|feira|festival|torneio|jogo|encontro|ativa[cç][aã]o)\b[^.;\n]{0,180}',evidence)
             if not name_match:
                 print(f'future_event_ambiguous_name={date}|{title[:140]}'); continue
             event_title=re.sub(r'\s+',' ',name_match.group(0)).strip(' ,:;')
@@ -1278,10 +1281,17 @@ def _event_agenda_rss_candidates():
                     direct=''
                 if not direct:
                     try:
-                        _,final_url,_=pe.request_bytes(link,timeout=10)
+                        response_bytes,final_url,_=pe.request_bytes(link,timeout=10)
                         parsed=urllib.parse.urlparse(final_url)
-                        if parsed.scheme=='https' and pe.trusted_url(final_url):
+                        if (parsed.scheme=='https' and pe.trusted_url(final_url)
+                                and _same_publisher(final_url,domain)):
                             direct=final_url
+                        else:
+                            # O Google News frequentemente entrega uma página intermediária
+                            # HTML. Extrai dela somente URLs HTTPS do mesmo veículo declarado.
+                            direct=_resolve_google_news_from_html(
+                                response_bytes,final_url,domain,title
+                            )
                     except Exception:
                         pass
                 if not direct or not pe.trusted_url(direct) or not _same_publisher(direct,domain):
