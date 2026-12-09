@@ -3,7 +3,7 @@ name: Pesquisa editorial Radar
 # 2026-10-28: pesquisa pública horária preservada; retomada conservadora das sugestões em novembro.
 on:
   schedule:
-    - cron: "17 * * * *"
+    - cron: "23 * * * *"
   workflow_dispatch:
   push:
     branches: [main]
