@@ -324,9 +324,14 @@ def gdelt_candidates():
             print(f'gdelt_request_success=1|attempt={attempt+1}|requests=1')
             break
         except urllib.error.HTTPError as exc:
-            if exc.code != 429 or attempt >= 2:
+            if exc.code != 429:
                 print(f'gdelt_request_failed=1|http={exc.code}|attempt={attempt+1}')
                 raise
+            if attempt >= 2:
+                # GDELT é fonte complementar: esgotar o limite não deve descartar
+                # candidatos válidos já coletados do Google News/RSS neste ciclo.
+                print('gdelt_degraded=1|reason=http_429_retries_exhausted|fallback=continue_without_gdelt')
+                break
             retry_after=str(exc.headers.get('Retry-After','')).strip()
             wait=None
             if retry_after:
