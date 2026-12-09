@@ -1305,13 +1305,32 @@ def _event_agenda_rss_candidates():
                                 and _same_publisher(final_url,domain)):
                             direct=final_url
                         else:
-                            # O Google News frequentemente entrega uma página intermediária
-                            # HTML. Extrai dela somente URLs HTTPS do mesmo veículo declarado.
                             direct=_resolve_google_news_from_html(
                                 response_bytes,final_url,domain,title
                             )
                     except Exception:
                         pass
+                if not direct:
+                    # Último recurso independente do orçamento do Google News:
+                    # busca o título exato dentro do domínio declarado e só aceita
+                    # uma página HTTPS do mesmo veículo com conteúdo correspondente.
+                    try:
+                        for href in _trusted_search_results(f'"{title}" site:{domain}')[:4]:
+                            if not _same_publisher(href,domain):
+                                continue
+                            excerpt,final_url=pe.fetch_article_excerpt(href)
+                            page_title=v54.v5._page_title(
+                                pe.request_bytes(href,timeout=10)[0][:500000].decode('utf-8','ignore')
+                            ) if excerpt else ''
+                            title_tokens={t for t in pe.norm(title).split() if len(t)>3}
+                            page_tokens={t for t in pe.norm(page_title+' '+excerpt).split() if len(t)>3}
+                            overlap=len(title_tokens & page_tokens)/max(1,len(title_tokens))
+                            if (excerpt and pe.trusted_url(final_url) and _same_publisher(final_url,domain)
+                                    and overlap>=0.25 and pe.article_is_relevant(title,excerpt)):
+                                direct=final_url
+                                break
+                    except Exception as exc:
+                        print(f'event_agenda_direct_search_warning={type(exc).__name__}')
                 if not direct or not pe.trusted_url(direct) or not _same_publisher(direct,domain):
                     print(f'event_agenda_source_unresolved={domain}|{title[:120]}')
                     continue
