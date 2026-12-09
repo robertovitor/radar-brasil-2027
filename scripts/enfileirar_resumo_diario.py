@@ -121,7 +121,6 @@ def event_end_of_day(item):
             return datetime.combine(day, time(int(match.group(1)), int(match.group(2))), TZ)
         except ValueError:
             pass
-    # Sem horário publicado, mantém o evento elegível até o fim da data informada.
     return datetime.combine(day, time(23, 59, 59), TZ)
 
 
@@ -164,10 +163,8 @@ def queued_today(day_key):
              str(r.get("fields", {}).get("Chave") or "")) for r in rows}
 
 
-
-
 def clean_public_text(value):
-    """Remove observações internas de descoberta dos e-mails enviados aos assinantes."""
+    """Remove notas internas e linhas de fonte do resumo; a fonte é exibida separadamente."""
     text = str(value or "").strip()
     patterns = (
         r"(?i)(?:[.;,]\s*)?descoberta via google news\s*;?\s*url editorial direta não resolvida(?: automaticamente| diretamente)?\.?",
@@ -175,7 +172,10 @@ def clean_public_text(value):
     )
     for pattern in patterns:
         text = re.sub(pattern, "", text).strip()
+    # Evita repetir no corpo a fonte já apresentada no campo Veiculo/Fonte.
+    text = re.sub(r"(?im)^\s*(?:[-•*]\s*)?fonte\s*:\s*.*(?:\n|$)", "", text)
     return re.sub(r"\s+([.,;:])", r"\1", text).strip(" ;.,")
+
 
 def digest_body(events, news):
     lines = ["Olá! Este é o resumo diário do Radar Brasil 2027.", ""]
@@ -211,9 +211,11 @@ def digest_body(events, news):
             summary = clean_public_text(item.get("Observacoes") or item.get("Resumo"))
             if summary:
                 lines.append(summary)
-            link = str(item.get("Link") or item.get("Fonte") or "").strip()
-            if link:
-                lines.append("Fonte: " + link)
+            source = str(item.get("Fonte") or "").strip()
+            if source:
+                lines.append("Fonte: " + source)
+            elif item.get("Link"):
+                lines.append("Fonte: " + str(item["Link"]).strip())
             lines.append("")
     lines += ["Acesse o Radar: https://radarfutebolfeminino2027.com.br/",
               "", "Para cancelar uma categoria de avisos, use o formulário de descadastro do Radar."]
@@ -285,7 +287,6 @@ def main():
         if (addr, key) in existing:
             continue
         subject = "Radar Brasil 2027 — Resumo diário " + local_now.strftime("%d/%m/%Y")
-        # A fila aceita apenas Evento/Notícia; o tipo não altera o conteúdo do resumo.
         kind = "Evento" if events and not news else "Notícia"
         pending.append({"fields": {
             "Chave": key, "Email": addr, "Tipo": kind, "Identidade": key,
@@ -294,7 +295,6 @@ def main():
             "Criado em": now.isoformat()
         }})
 
-    # Um registro por assinante/dia. A automação Gmail ativa faz a entrega.
     for start in range(0, len(pending), 10):
         api("POST", T_QUEUE, payload={"records": pending[start:start + 10], "typecast": True})
 
