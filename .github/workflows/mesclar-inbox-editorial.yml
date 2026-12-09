@@ -78,7 +78,7 @@ jobs:
               fi
             fi
 
-            if [ "$schedule_expr" = "3 * * * *" ] && [ "$should_run" = "true" ]; then
+            if [ "$schedule_expr" = "43 * * * *" ] && [ "$should_run" = "true" ]; then
               recovery=true
             fi
           fi
