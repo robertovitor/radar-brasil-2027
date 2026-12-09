@@ -1240,12 +1240,39 @@ def _events_from_candidates(candidates):
                 print(f'official_event_extracted={date}|{city}|{venue}|origin={origin}|time={event_time or "unknown"}')
     return out
 
+def _discover_events_from_rss(rss):
+    """Descoberta de eventos independente da aprovação/publicação de notícias.
+
+    Recebe a coleta RSS já feita pelo ciclo editorial: não repete consultas Google
+    News e não altera a lista de notícias que seguirá para os filtros existentes.
+    """
+    pe._v55_official_events = []
+    primary = _primary_cbf_candidates()
+    wifs = _wifs_event_candidates()
+    signals = _trusted_news_event_candidates(rss)
+    cbf_fallback = _cbf_known_event_fallback_candidates(rss)
+    cbf_semantic = _cbf_semantic_schedule_candidates(rss)
+    convocations = _convocation_events_from_rss(rss)
+    known_news = _recent_known_news_event_candidates()
+    future_events = _future_events_from_news(rss + known_news)
+    candidates = primary + wifs + signals + cbf_fallback + cbf_semantic + convocations + future_events
+    events = _events_from_candidates(candidates)
+    pe._v55_official_events = events
+    print(
+        f"event_discovery_sources=cbf:{len(primary)}|wifs:{len(wifs)}|"
+        f"news_signals:{len(signals)}|cbf_rss:{len(cbf_fallback)}|"
+        f"cbf_semantic:{len(cbf_semantic)}|convocations:{len(convocations)}|"
+        f"future_news:{len(future_events)}"
+    )
+    print(f"event_discovery_candidates={len(candidates)}|event_discovery_validated={len(events)}")
+    return events
+
+
 def rss_candidates_v55():
-    primary=_primary_cbf_candidates(); wifs=_wifs_event_candidates(); rss=_original_rss_candidates(); signals=_trusted_news_event_candidates(rss); cbf_fallback=_cbf_known_event_fallback_candidates(rss); cbf_semantic=_cbf_semantic_schedule_candidates(rss); convocations=_convocation_events_from_rss(rss); known_news=_recent_known_news_event_candidates(); future_events=_future_events_from_news(rss+known_news)
-    # A extração é 1 fonte -> 0..N eventos. Notícia e eventos continuam com
-    # deduplicação independente; reconhecer uma notícia nunca consome os eventos.
-    pe._v55_official_events=_events_from_candidates(primary+wifs+signals+cbf_fallback+cbf_semantic+convocations+future_events)
-    return primary+rss
+    rss = _original_rss_candidates()
+    _discover_events_from_rss(rss)
+    # Compatibilidade: não adiciona páginas de eventos ao conjunto de notícias.
+    return rss
 
 
 # Resolver conservador adicional: quando Google News e GDELT trazem o MESMO
@@ -1361,6 +1388,14 @@ def public_research_v56(keys):
                 except Exception as exc:
                     print(f"google_news_resolve_unresolved={type(exc).__name__}")
         prepared.append(c)
+
+    # A trilha de eventos consome a mesma coleta RSS, mas produz somente a inbox
+    # de eventos. Não injeta candidatos no pipeline de notícias/oportunidades.
+    try:
+        _discover_events_from_rss(prepared)
+    except Exception as exc:
+        pe._v55_official_events = []
+        print(f"event_discovery_degraded=1|error={type(exc).__name__}:{exc}")
 
     saved_rss, saved_gdelt = pe.rss_candidates, pe.gdelt_candidates
     try:
