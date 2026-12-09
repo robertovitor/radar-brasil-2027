@@ -1,7 +1,7 @@
 {
   "versao": "1.2.1",
-  "inicio": "2026-12-08T17:56:54-03:00",
-  "fim": "2026-12-08T17:58:36-03:00",
+  "inicio": "2026-12-08T22:02:18-03:00",
+  "fim": "2026-12-08T22:03:32-03:00",
   "consultas_airtable": 0,
   "queries": [
     {
@@ -62,10 +62,10 @@
     },
     {
       "query": "site:womanifs.com inscrição OR registration 2026 2027",
-      "resultados": 0,
+      "resultados": 4,
       "motores": {
         "duckduckgo": 0,
-        "bing_rss": 0
+        "bing_rss": 4
       }
     },
     {
@@ -112,7 +112,7 @@
   "feeds": [
     {
       "feed": "https://jobs.fifa.com/postings.json",
-      "resultados": 19
+      "resultados": 20
     }
   ],
   "hubs": [
@@ -206,10 +206,10 @@
     }
   ],
   "urls_avaliadas": 40,
-  "oportunidades_validas_na_execucao": 38,
+  "oportunidades_validas_na_execucao": 39,
   "adicionadas": 1,
   "atualizadas": 3,
-  "total_arquivo": 109,
+  "total_arquivo": 110,
   "erros": [
     "hub:https://www.gov.br/esporte/pt-br/acoes-e-programas-1/acoes-e-programas:HTTPError:HTTP Error 401: Unauthorized",
     "hub:https://prefeitura.pbh.gov.br/esportes:HTTPError:HTTP Error 404: Not Found",
