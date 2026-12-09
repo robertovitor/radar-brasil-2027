@@ -571,6 +571,28 @@ _extra_public_queries = (
 )
 pe.PUBLIC_QUERIES = list(dict.fromkeys(list(pe.PUBLIC_QUERIES) + list(_extra_public_queries)))
 
+# Pesquisa pública orientada à descoberta de EVENTOS (não apenas repercussão jornalística).
+# Consultas por cidade ampliam a cobertura local sem relaxar os gates de validação.
+_EXTRA_EVENT_QUERIES = (
+    '"Copa Feminina 2027" evento ativação fan festival fan zone exposição tour Brasil',
+    '"Copa do Mundo Feminina 2027" evento público ativação patrocinador Brasil',
+    '"Copa Feminina 2027" Petrobras "Elas no Jogo" evento',
+    '"Copa Feminina 2027" exibição da taça exposição tour',
+    '"Copa Feminina 2027" fan festival OR fan zone OR festival torcedores',
+    '"Copa Feminina 2027" workshop OR seminário OR congresso OR palestra OR feira',
+    '"Copa Feminina 2027" evento "Rio de Janeiro"',
+    '"Copa Feminina 2027" evento "São Paulo"',
+    '"Copa Feminina 2027" evento Brasília',
+    '"Copa Feminina 2027" evento "Belo Horizonte"',
+    '"Copa Feminina 2027" evento "Porto Alegre"',
+    '"Copa Feminina 2027" evento Recife',
+    '"Copa Feminina 2027" evento Salvador',
+    '"Copa Feminina 2027" evento Fortaleza',
+    '"Copa do Mundo Feminina 2027" prefeitura ativação cidade-sede',
+    '"Copa Feminina 2027" FIFA CBF agenda evento Brasil',
+)
+pe.PUBLIC_QUERIES = list(dict.fromkeys(list(pe.PUBLIC_QUERIES) + list(_EXTRA_EVENT_QUERIES)))
+
 CBF_LISTINGS = (
     'https://www.cbf.com.br/selecao-brasileira/noticias/selecao-feminina',
     'https://www.cbf.com.br/selecao-brasileira/noticias/selecao-feminina-principal',
@@ -1258,6 +1280,13 @@ def _discover_events_from_rss(rss):
     candidates = primary + wifs + signals + cbf_fallback + cbf_semantic + convocations + future_events
     events = _events_from_candidates(candidates)
     pe._v55_official_events = events
+    pe._v55_event_discovery_metrics = {
+        'cbf_primary': len(primary), 'wifs_primary': len(wifs),
+        'trusted_news_signals': len(signals), 'cbf_rss_signals': len(cbf_fallback),
+        'cbf_semantic_signals': len(cbf_semantic), 'convocations': len(convocations),
+        'future_events_from_news': len(future_events),
+        'candidates_total': len(candidates), 'validated_events': len(events),
+    }
     print(
         f"event_discovery_sources=cbf:{len(primary)}|wifs:{len(wifs)}|"
         f"news_signals:{len(signals)}|cbf_rss:{len(cbf_fallback)}|"
@@ -1637,5 +1666,16 @@ def _materialize_official_events():
 if __name__=='__main__':
     rc=pe.main()
     if rc not in (None,0): raise SystemExit(rc)
-    _materialize_official_events()
+    events_added=_materialize_official_events()
+    # Telemetria separa descoberta, validação e entrada efetiva na fila de EVENTOS.
+    status=pe.load(pe.STATUS,{})
+    event_items=pe.load(pe.INBOX,{'eventos':[],'noticias':[]}).get('eventos',[])
+    status['eventos_descobertos_validos']=len(getattr(pe,'_v55_official_events',[]) or [])
+    status['eventos_novos_na_inbox']=events_added
+    status['eventos_total_na_inbox']=len(event_items)
+    status['eventos_fontes_pesquisadas']=getattr(pe,'_v55_event_discovery_metrics',{})
+    pe.dump(pe.STATUS,status)
+    print('event_telemetry_persisted=' + json.dumps({k:status[k] for k in (
+        'eventos_descobertos_validos','eventos_novos_na_inbox',
+        'eventos_total_na_inbox','eventos_fontes_pesquisadas')},ensure_ascii=False))
     raise SystemExit(0)
