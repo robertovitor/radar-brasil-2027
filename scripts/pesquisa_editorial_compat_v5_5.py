@@ -1237,11 +1237,78 @@ def _events_from_candidates(candidates):
                 print(f'official_event_extracted={date}|{city}|{venue}|origin={origin}|time={event_time or "unknown"}')
     return out
 
+def _event_agenda_rss_candidates():
+    """Busca editorial independente para agendas e ativações nas cidades-sede.
+
+    Estes resultados alimentam EXCLUSIVAMENTE a extração de eventos. Não entram
+    no conjunto RSS de notícias, não alteram os critérios de notícias e não
+    ampliam a lista global de domínios confiáveis.
+    """
+    queries = (
+        '"Copa do Mundo Feminina 2027" (evento OR agenda OR programação OR festival OR exposição OR ativação) (FIFA OR CBF OR prefeitura)',
+        '"Copa Feminina 2027" (fan festival OR fan zone OR evento OR ativação OR exposição) Brasil',
+        '"Copa Feminina 2027" (evento OR programação OR festival OR exposição) (São Paulo OR Rio de Janeiro OR Brasília OR Belo Horizonte)',
+        '"Copa Feminina 2027" (evento OR programação OR festival OR exposição) (Porto Alegre OR Recife OR Salvador OR Fortaleza)',
+        '"Copa do Mundo Feminina 2027" (Petrobras OR patrocinador OR marca) (evento OR ativação OR exposição)',
+    )
+    out=[]; seen=set(); fetched=0; resolved=0
+    for query in queries:
+        rss_url='https://news.google.com/rss/search?'+urllib.parse.urlencode({
+            'q':query,'hl':'pt-BR','gl':'BR','ceid':'BR:pt-419'
+        })
+        try:
+            data,_,_=pe.request_bytes(rss_url,timeout=12)
+            root=pe.ET.fromstring(data); fetched+=1
+            for item in root.findall('.//item')[:12]:
+                title=(item.findtext('title') or '').strip()
+                link=(item.findtext('link') or '').strip()
+                pub=(item.findtext('pubDate') or '').strip()
+                source_el=item.find('source')
+                source=(source_el.text or '').strip() if source_el is not None else ''
+                domain=v54.v2._source_domain(source)
+                if not title or not link or not domain or not pe.trusted_url('https://'+domain+'/'):
+                    continue
+                key=(pe.norm(title),domain)
+                if key in seen: continue
+                seen.add(key)
+                direct=''
+                try:
+                    direct=v54.compat.resolve_google_news(link) or ''
+                except Exception:
+                    direct=''
+                if not direct:
+                    try:
+                        _,final_url,_=pe.request_bytes(link,timeout=10)
+                        parsed=urllib.parse.urlparse(final_url)
+                        if parsed.scheme=='https' and pe.trusted_url(final_url):
+                            direct=final_url
+                    except Exception:
+                        pass
+                if not direct or not pe.trusted_url(direct) or not _same_publisher(direct,domain):
+                    print(f'event_agenda_source_unresolved={domain}|{title[:120]}')
+                    continue
+                resolved+=1
+                out.append({
+                    'origin':'event-agenda-discovery',
+                    'title':title,'url':direct,'pub':pub,'source':source,
+                    'trusted_source_domain':domain
+                })
+        except Exception as exc:
+            print(f'event_agenda_rss_warning={type(exc).__name__}:{exc}')
+    print(f'event_agenda_search_queries={len(queries)}|feeds_ok={fetched}|candidates={len(out)}|direct_urls={resolved}')
+    return out
+
 def rss_candidates_v55():
-    primary=_primary_cbf_candidates(); wifs=_wifs_event_candidates(); rss=_original_rss_candidates(); signals=_trusted_news_event_candidates(rss); cbf_fallback=_cbf_known_event_fallback_candidates(rss); cbf_semantic=_cbf_semantic_schedule_candidates(rss); convocations=_convocation_events_from_rss(rss); known_news=_recent_known_news_event_candidates(); future_events=_future_events_from_news(rss+known_news)
-    # A extração é 1 fonte -> 0..N eventos. Notícia e eventos continuam com
-    # deduplicação independente; reconhecer uma notícia nunca consome os eventos.
+    primary=_primary_cbf_candidates(); wifs=_wifs_event_candidates(); rss=_original_rss_candidates()
+    signals=_trusted_news_event_candidates(rss); cbf_fallback=_cbf_known_event_fallback_candidates(rss)
+    cbf_semantic=_cbf_semantic_schedule_candidates(rss); convocations=_convocation_events_from_rss(rss)
+    known_news=_recent_known_news_event_candidates()
+    # Descoberta adicional isolada: não mistura estes resultados à fila de notícias.
+    agenda_rss=_event_agenda_rss_candidates()
+    future_events=_future_events_from_news(rss+known_news+agenda_rss)
     pe._v55_official_events=_events_from_candidates(primary+wifs+signals+cbf_fallback+cbf_semantic+convocations+future_events)
+    print(f'event_pipeline_summary=primary:{len(primary)}|wifs:{len(wifs)}|agenda_rss:{len(agenda_rss)}|future_extracted:{len(future_events)}|materialized:{len(pe._v55_official_events)}')
+    # Notícias mantêm exatamente o conjunto RSS original e seus filtros atuais.
     return primary+rss
 pe.rss_candidates=rss_candidates_v55
 
