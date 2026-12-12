@@ -232,6 +232,15 @@ _ADDITIONAL_TRUSTED_DOMAINS = (
     'veja.abril.com.br',
     'prefeitura.poa.br',
     'fortaleza.ce.gov.br',
+    # Portais oficiais das oito cidades-sede: permitem validar ações locais com
+    # data, local e cidade explícitos, sem abrir confiança para domínios genéricos.
+    'prefeitura.rio',
+    'prefeitura.sp.gov.br',
+    'prefeitura.pbh.gov.br',
+    'df.gov.br',
+    'recife.pe.gov.br',
+    'salvador.ba.gov.br',
+    'petrobras.com.br',
 )
 pe.TRUSTED_DOMAINS = tuple(dict.fromkeys(tuple(pe.TRUSTED_DOMAINS) + _ADDITIONAL_TRUSTED_DOMAINS))
 v54.v2.SOURCE_DOMAIN_HINTS.update({
@@ -264,6 +273,15 @@ v54.v2.SOURCE_DOMAIN_HINTS.update({
     'veja': 'veja.abril.com.br',
     'prefeitura de porto alegre': 'prefeitura.poa.br',
     'prefeitura de fortaleza': 'fortaleza.ce.gov.br',
+    'prefeitura do rio': 'prefeitura.rio',
+    'prefeitura do rio de janeiro': 'prefeitura.rio',
+    'prefeitura de sao paulo': 'prefeitura.sp.gov.br',
+    'prefeitura de são paulo': 'prefeitura.sp.gov.br',
+    'prefeitura de belo horizonte': 'prefeitura.pbh.gov.br',
+    'governo do distrito federal': 'df.gov.br',
+    'prefeitura do recife': 'recife.pe.gov.br',
+    'prefeitura de salvador': 'salvador.ba.gov.br',
+    'petrobras': 'petrobras.com.br',
 })
 
 _original_rss_candidates = pe.rss_candidates
@@ -590,6 +608,19 @@ _EXTRA_EVENT_QUERIES = (
     '"Copa Feminina 2027" evento Fortaleza',
     '"Copa do Mundo Feminina 2027" prefeitura ativação cidade-sede',
     '"Copa Feminina 2027" FIFA CBF agenda evento Brasil',
+    '"Copa Feminina 2027" programação evento público inscrição 2027',
+    '"Mundial Feminino 2027" festival torcedores Brasil evento',
+    '"Copa 2027" futebol feminino fan zone ativação patrocinador',
+    '"Petrobras Elas no Jogo" agenda evento 2027',
+    '"Copa Feminina 2027" "Prefeitura do Rio" evento OR programação',
+    '"Copa Feminina 2027" "Prefeitura de São Paulo" evento OR programação',
+    '"Copa Feminina 2027" "Prefeitura de Belo Horizonte" evento OR programação',
+    '"Copa Feminina 2027" "Governo do Distrito Federal" evento OR programação',
+    '"Copa Feminina 2027" "Prefeitura do Recife" evento OR programação',
+    '"Copa Feminina 2027" "Prefeitura de Salvador" evento OR programação',
+    '"Copa Feminina 2027" "Prefeitura de Fortaleza" evento OR programação',
+    '"Copa Feminina 2027" "Prefeitura de Porto Alegre" evento OR programação',
+    '"Copa Feminina 2027" Petrobras exposição tour taça evento',
 )
 pe.PUBLIC_QUERIES = list(dict.fromkeys(list(pe.PUBLIC_QUERIES) + list(_EXTRA_EVENT_QUERIES)))
 
@@ -1361,8 +1392,17 @@ def _resolve_google_news_from_html(response_bytes, final_url, source_domain, tit
 
 
 def public_research_v56(keys):
+    # GDELT é complementar: resposta vazia/malformada/429 não pode interromper
+    # a descoberta independente de eventos feita com RSS e fontes oficiais.
     rss = pe.rss_candidates()
-    gdelt = _v55_gdelt_candidates()
+    gdelt_error = ''
+    try:
+        gdelt = _v55_gdelt_candidates()
+    except Exception as exc:
+        gdelt = []
+        gdelt_error = type(exc).__name__
+        print(f'gdelt_degraded=1|error={gdelt_error}|rss_continues=1')
+    pe._v55_gdelt_degraded = gdelt_error
 
     direct_by_title = {}
     for g in gdelt:
@@ -1437,6 +1477,7 @@ def public_research_v56(keys):
     print(f'google_news_gdelt_resolved_count={upgraded}')
     print(f'google_news_redirect_attempts={redirect_attempts}|limit={max_redirect_attempts}')
     print(f'google_news_html_extractions={html_resolved}')
+    print(f'gdelt_degraded_final={gdelt_error or "no"}')
     return result
 
 pe.public_research = public_research_v56
@@ -1674,8 +1715,9 @@ if __name__=='__main__':
     status['eventos_novos_na_inbox']=events_added
     status['eventos_total_na_inbox']=len(event_items)
     status['eventos_fontes_pesquisadas']=getattr(pe,'_v55_event_discovery_metrics',{})
+    status['gdelt_degraded']=getattr(pe,'_v55_gdelt_degraded','')
     pe.dump(pe.STATUS,status)
     print('event_telemetry_persisted=' + json.dumps({k:status[k] for k in (
         'eventos_descobertos_validos','eventos_novos_na_inbox',
-        'eventos_total_na_inbox','eventos_fontes_pesquisadas')},ensure_ascii=False))
+        'eventos_total_na_inbox','eventos_fontes_pesquisadas','gdelt_degraded')},ensure_ascii=False))
     raise SystemExit(0)
