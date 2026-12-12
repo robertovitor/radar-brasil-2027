@@ -16,6 +16,8 @@ from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parents[1]
 STATUS_PATH = ROOT / "editorial" / "sugestoes-diarias-status.json"
+PENDING_PATH = ROOT / "editorial" / "sugestoes-pendentes.json"
+PENDING_CAPTURE = []
 MAX_PATCHES = 4
 # Prioridade editorial do Radar: três vagas para eventos e uma para notícia.
 # O limite total de quatro registros e quatro PATCHes mantém o orçamento diário.
@@ -165,7 +167,28 @@ def candidate_with_source_title(record, kind):
         if approved and host in ("instagram.com", "facebook.com", "tiktok.com"):
             pe.TRUSTED_DOMAINS = tuple(dict.fromkeys(tuple(pe.TRUSTED_DOMAINS) + (host,)))
     copied["fields"] = fields
-    return original_candidate(copied, kind)
+    candidate = original_candidate(copied, kind)
+    if candidate is None:
+        # Preserva a sugestão incompleta numa fila própria de enriquecimento.
+        # Ela não entra na inbox editorial/publicável até passar pela validação.
+        link = str(pe.first(fields, "Fonte ou link", "Link", "URL")).strip()
+        title = resolve_suggestion_title(fields, kind)
+        details = str(pe.first(fields, "Descrição", "Detalhes", "Observações", "Observacoes", "Mensagem")).strip()
+        if any((link, title, details)):
+            PENDING_CAPTURE.append({
+                "record_id": str(record.get("id", "")),
+                "tipo": kind,
+                "titulo": title,
+                "link": link,
+                "detalhes": details[:1200],
+                "data_informada": str(pe.first(fields, "Data informada", "Data", "Data do evento")).strip(),
+                "cidade_informada": str(pe.first(fields, "Cidade informada", "Cidade", "Local", "Local informado")).strip(),
+                "recebida_em": str(record.get("createdTime", "")),
+                "atualizada_em": pe.iso(),
+                "status": "aguardando_enriquecimento",
+                "motivo": "Sugestão recebida com dados parciais; manter para complemento e revisão, sem publicação automática."
+            })
+    return candidate
 
 pe.candidate_from_record = candidate_with_source_title
 
@@ -191,27 +214,32 @@ pe.airtable_patch = limited_patch
 # válidas mesmo depois de ler as duas tabelas. Mantém recusados/duplicados fora.
 def daily_processable(fields):
     import unicodedata
-    status = pe.norm(pe.first(fields, "Status", "status"))
+    raw_status = pe.first(fields, "Status", "status")
+    if isinstance(raw_status, dict):
+        raw_status = raw_status.get("name", "")
+    status = pe.norm(raw_status)
     status = "".join(ch for ch in unicodedata.normalize("NFKD", status)
                      if not unicodedata.combining(ch))
     status = " ".join(status.split())
     included = pe.first(fields, "Incluído no Radar", "Incluido no Radar",
                         "Publicada no Radar")
-    # Registros já incorporados não podem consumir as vagas de novas sugestões.
-    if included:
+    if isinstance(included, dict):
+        included = included.get("value", included.get("name", False))
+    included_true = included is True or str(included).strip().casefold() in ("1", "true", "sim", "yes", "checked")
+    # Checkbox de publicação verdadeiro é o único sinal de que já entrou no Radar.
+    if included_true:
         return False
-    # Estados finais nunca voltam à fila, mesmo que contenham palavras positivas.
-    if any(term in status for term in ("recusado", "rejeitado", "duplicado",
-                                       "publicado", "publicada", "cancelado",
-                                       "arquivado", "nao aprovado", "encerrado")):
+    # Estados finais (masculino/feminino) não voltam à fila.
+    if any(term in status for term in ("recusad", "rejeitad", "duplicad",
+                                       "publicad", "cancelad", "arquivad",
+                                       "nao aprovado", "nao aprovada", "encerrad")):
         return False
     if not status:
         return True
-    # "Aprovado" sem checkbox de publicação continua elegível para reconciliação.
-    # Estados pendentes/em análise são aceitos sem exigir rótulo exato.
+    # Aprovado/Aprovada sem checkbox de publicação continua elegível.
     return any(term in status for term in (
         "pendente", "analise", "revisao", "validacao", "aguardando",
-        "recebido", "novo", "andamento", "triagem", "aprovado"
+        "recebido", "novo", "andamento", "triagem", "aprovad"
     ))
 
 pe.processable = daily_processable
@@ -306,23 +334,31 @@ def daily_read(table_id):
         duplicated = bool(link) and (link in event_links if is_events else link in news_links)
         if published:
             included_field = "Incluído no Radar" if is_events else "Publicada no Radar"
-            if not fields.get(included_field) or pe.norm(fields.get("Status")) != "aprovado":
+            current_status = fields.get("Status", "")
+            if isinstance(current_status, dict):
+                current_status = current_status.get("name", "")
+            if not fields.get(included_field) or pe.norm(current_status) not in ("aprovado", "aprovada"):
                 limited_patch(table_id, rid, {
                     "Status": "Aprovado", included_field: True,
                     "Resultado da verificação": "RECONCILIADO: já publicado no Radar.",
                     "Última verificação": pe.iso()
                 })
                 selected += 1
-            table_selected += 1
+            # Itens já publicados não consomem a vaga editorial do lote.
             continue
         if duplicated:
-            limited_patch(table_id, rid, {
-                "Status": "Duplicado",
-                "Resultado da verificação": "DUPLICATA_COMPROVADA: link já consta no Radar.",
-                "Última verificação": pe.iso()
-            })
-            selected += 1
-            table_selected += 1
+            duplicate_reason = "DUPLICATA_COMPROVADA: link já consta no Radar."
+            current_status = fields.get("Status", "")
+            if isinstance(current_status, dict):
+                current_status = current_status.get("name", "")
+            if pe.norm(current_status) != "duplicado" or str(fields.get("Resultado da verificação", "")).strip() != duplicate_reason:
+                limited_patch(table_id, rid, {
+                    "Status": "Duplicado",
+                    "Resultado da verificação": duplicate_reason,
+                    "Última verificação": pe.iso()
+                })
+                selected += 1
+            # Duplicatas são reconciliadas, mas não ocupam vaga de sugestão nova.
             continue
         # Eventos antigos não devem voltar como novidade; nunca republicá-los.
         if is_events:
@@ -335,13 +371,18 @@ def daily_read(table_id):
                 except ValueError:
                     continue
             if event_date and event_date < today:
-                limited_patch(table_id, rid, {
-                    "Status": "Recusado",
-                    "Resultado da verificação": "Evento com data encerrada; não publicar como novidade.",
-                    "Última verificação": pe.iso()
-                })
-                selected += 1
-                table_selected += 1
+                old_reason = "Evento com data encerrada; não publicar como novidade."
+                current_status = fields.get("Status", "")
+                if isinstance(current_status, dict):
+                    current_status = current_status.get("name", "")
+                if pe.norm(current_status) != "recusado" or str(fields.get("Resultado da verificação", "")).strip() != old_reason:
+                    limited_patch(table_id, rid, {
+                        "Status": "Recusado",
+                        "Resultado da verificação": old_reason,
+                        "Última verificação": pe.iso()
+                    })
+                    selected += 1
+                # Evento encerrado também não ocupa vaga editorial.
                 continue
         # O núcleo ainda aplica o validador editorial v5.5 antes de enfileirar.
         ready.append(record)
@@ -352,6 +393,18 @@ def daily_read(table_id):
 
 pe.airtable_read = daily_read
 result = pe.main()
+
+# Persistência independente das sugestões incompletas. Não as mistura à inbox
+# que alimenta a publicação e não faz novas leituras/escritas no Airtable.
+if PENDING_CAPTURE:
+    previous_pending = json.loads(PENDING_PATH.read_text(encoding="utf-8")) if PENDING_PATH.exists() else {"items": []}
+    by_id = {str(x.get("record_id", "")): x for x in previous_pending.get("items", [])}
+    for item in PENDING_CAPTURE:
+        key = item["record_id"] or (item["tipo"] + "|" + item["link"] + "|" + item["titulo"])
+        by_id[key] = item
+    pending_doc = {"updated_at": pe.iso(), "items": list(by_id.values())}
+    PENDING_PATH.write_text(json.dumps(pending_doc, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    print(f"sugestoes_pendentes_persistidas={len(PENDING_CAPTURE)}|total={len(by_id)}")
 
 # Corrige a telemetria: o núcleo compatível não expõe as contagens das leituras
 # feitas pelo leitor diário. Registra os 2 GETs reais e a fila efetivamente acrescida.
