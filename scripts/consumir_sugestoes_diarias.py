@@ -403,7 +403,7 @@ if PENDING_CAPTURE:
         key = item["record_id"] or (item["tipo"] + "|" + item["link"] + "|" + item["titulo"])
         by_id[key] = item
     pending_doc = {"updated_at": pe.iso(), "items": list(by_id.values())}
-    PENDING_PATH.write_text(json.dumps(pending_doc, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    PENDING_PATH.write_text(json.dumps(pending_doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"sugestoes_pendentes_persistidas={len(PENDING_CAPTURE)}|total={len(by_id)}")
 
 # Corrige a telemetria: o núcleo compatível não expõe as contagens das leituras
