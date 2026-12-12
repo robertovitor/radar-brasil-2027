@@ -1,7 +1,7 @@
 {
-  "cycle_id": "20261212-15",
-  "started_at": "2026-12-12T15:47:29-03:00",
-  "completed_at": "2026-12-12T15:47:53-03:00",
+  "cycle_id": "20261212-16",
+  "started_at": "2026-12-12T16:05:18-03:00",
+  "completed_at": "2026-12-12T16:05:49-03:00",
   "stage": "completed",
   "executor": "github-actions-native",
   "airtable_reads_total": 2,
@@ -15,11 +15,11 @@
       "reads": 1
     }
   ],
-  "sugestoes_lidas": 41,
+  "sugestoes_lidas": 43,
   "sugestoes_noticias_lidas": 35,
   "candidatos_publicos": 0,
   "aprovados_novos": 0,
-  "pendentes_enriquecimento": 1,
+  "pendentes_enriquecimento": 4,
   "rejeitados": 0,
   "duplicados": 0,
   "inbox_itens_adicionados": 0,
@@ -28,11 +28,38 @@
     {
       "origem": "airtable",
       "tabela": "Sugestões",
+      "record_id": "recZAqUVrJHDF51ho",
+      "titulo": "Torneio de Repescagem da Copa do Mundo Feminina 2027 — Áustria x El Salvador define a terceira adversária do Brasil no Grupo A",
+      "url": "https://www.fifa.com/pt/articles/calendario-jogos-copa-do-mundo-feminina-brasil-2027-confirmado",
+      "decisao": "pendente_enriquecimento",
+      "motivo": "PENDENTE_VERIFICACAO: sugestão recebida com dados parciais; complementar e validar antes de eventual publicação."
+    },
+    {
+      "origem": "airtable",
+      "tabela": "Sugestões",
+      "record_id": "recnKmEptVpf6uj2o",
+      "titulo": "Abertura da pré-venda Visa de ingressos da Copa do Mundo Feminina 2027",
+      "url": "https://www.fifa.com/pt/news/articles/copa-mundo-feminina-brasil-grupo-jogos",
+      "decisao": "pendente_enriquecimento",
+      "motivo": "PENDENTE_VERIFICACAO: sugestão recebida com dados parciais; complementar e validar antes de eventual publicação."
+    },
+    {
+      "origem": "airtable",
+      "tabela": "Sugestões",
       "record_id": "recVZ8b2OEBoKh8DG",
       "titulo": "",
       "url": "https://www.ticketsports.com.br/e/F%C3%B3rum-Futebol-Feminino-2-edi%C3%A7%C3%A3o--89198?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJzcnRjBmFwcF9pZA81NjcwNjczNDMzNTI0MjcAAadWZCRGj0vVuIrLDoxTrPuqf5BSQK-4ojJ_q5tQP3awtVKYK3KS9PTI3VoF7Q_aem_ax5dkOijFjCgrraoDyMEnw",
       "decisao": "pendente_enriquecimento",
       "motivo": "PENDENTE_VERIFICACAO: sugestão recebida com dados parciais; complementar e validar antes de eventual publicação."
+    },
+    {
+      "origem": "airtable",
+      "tabela": "Sugestões de Notícias",
+      "record_id": "reczMd2gh79rOmgCL",
+      "titulo": "",
+      "url": "https://www.instagram.com/reel/DgXsCKhRTCW/?lqvp=MTBid21uNjQ3c2JmNQ==",
+      "decisao": "pendente_enriquecimento",
+      "motivo": "PENDENTE_ENRIQUECIMENTO: falta título estruturado."
     }
   ],
   "observacoes_operacionais": "Leitura diária limitada a exatamente 2 GETs Airtable (1 por tabela) e até 4 PATCHes. Estados pendentes/em análise são aceitos; recusados e duplicados permanecem bloqueados. Telemetria registra o total efetivamente retornado pelas duas tabelas.",
