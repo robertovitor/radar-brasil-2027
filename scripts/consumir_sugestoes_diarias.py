@@ -396,15 +396,19 @@ result = pe.main()
 
 # Persistência independente das sugestões incompletas. Não as mistura à inbox
 # que alimenta a publicação e não faz novas leituras/escritas no Airtable.
-if PENDING_CAPTURE:
+try:
     previous_pending = json.loads(PENDING_PATH.read_text(encoding="utf-8")) if PENDING_PATH.exists() else {"items": []}
-    by_id = {str(x.get("record_id", "")): x for x in previous_pending.get("items", [])}
-    for item in PENDING_CAPTURE:
-        key = item["record_id"] or (item["tipo"] + "|" + item["link"] + "|" + item["titulo"])
-        by_id[key] = item
-    pending_doc = {"updated_at": pe.iso(), "items": list(by_id.values())}
-    PENDING_PATH.write_text(json.dumps(pending_doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"sugestoes_pendentes_persistidas={len(PENDING_CAPTURE)}|total={len(by_id)}")
+    if not isinstance(previous_pending, dict) or not isinstance(previous_pending.get("items", []), list):
+        previous_pending = {"items": []}
+except Exception:
+    previous_pending = {"items": []}
+by_id = {str(x.get("record_id", "")): x for x in previous_pending.get("items", []) if isinstance(x, dict)}
+for item in PENDING_CAPTURE:
+    key = item["record_id"] or (item["tipo"] + "|" + item["link"] + "|" + item["titulo"])
+    by_id[key] = item
+pending_doc = {"updated_at": pe.iso(), "items": list(by_id.values())}
+PENDING_PATH.write_text(json.dumps(pending_doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+print(f"sugestoes_pendentes_persistidas={len(PENDING_CAPTURE)}|total={len(by_id)}")
 
 # Corrige a telemetria: o núcleo compatível não expõe as contagens das leituras
 # feitas pelo leitor diário. Registra os 2 GETs reais e a fila efetivamente acrescida.
