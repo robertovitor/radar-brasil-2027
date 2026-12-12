@@ -109,7 +109,9 @@ def normalize_date_field(item):
 
 
 def event_ready(item):
-    """Publicação exige só o mínimo seguro; demais campos podem ser enriquecidos depois."""
+    """Publicação exige só o mínimo seguro; fichas em revisão nunca são publicadas."""
+    if str(item.get('RevisaoEditorial') or '').strip() or str(item.get('Status') or '').casefold().startswith('pendente'):
+        return False, 'revisao_editorial_pendente'
     if not str(item.get('Titulo') or item.get('Título') or '').strip():
         return False, 'titulo_ausente'
     if parse_date(item.get('Data') or item.get('DataBR')) is None:
@@ -118,6 +120,8 @@ def event_ready(item):
 
 
 def news_ready(item):
+    if str(item.get('RevisaoEditorial') or '').strip():
+        return False, 'revisao_editorial_pendente'
     if not str(item.get('Titulo') or item.get('Título') or '').strip():
         return False, 'titulo_ausente'
     if not (str(item.get('Link') or '').strip() or str(item.get('Veiculo') or item.get('Fonte') or '').strip()):
