@@ -17,7 +17,9 @@ from zoneinfo import ZoneInfo
 ROOT = Path(__file__).resolve().parents[1]
 STATUS_PATH = ROOT / "editorial" / "sugestoes-diarias-status.json"
 MAX_PATCHES = 4
-MAX_RECORDS_PER_TABLE = {"eventos": 1, "noticias": 3}  # reserva 1 evento e até 3 notícias
+# Prioridade editorial do Radar: três vagas para eventos e uma para notícia.
+# O limite total de quatro registros e quatro PATCHes mantém o orçamento diário.
+MAX_RECORDS_PER_TABLE = {"eventos": 3, "noticias": 1}
 APPROVALS_PATH = ROOT / "editorial" / "aprovacoes-manuais.json"
 APPROVALS = json.loads(APPROVALS_PATH.read_text(encoding="utf-8")) if APPROVALS_PATH.exists() else {"items": []}
 MANUAL_APPROVALS = {(" ".join(str(title).casefold().split()), str(x.get("kind", ""))) for x in APPROVALS.get("items", []) if x.get("decision") == "approved_by_editor" for title in [x.get("title", ""), *x.get("aliases", [])]}
@@ -232,10 +234,26 @@ def daily_read(table_id):
     is_events = table_id == pe.TABLE_EVENTS
     kind = "eventos" if is_events else "noticias"
     daily_counts[kind] = len(records)
+    # Pendências da execução anterior vão para o fim da fila, para que um link
+    # social sem metadados não monopolize o processamento e impeça avaliar novidades.
+    previous_audit = []
+    if STATUS_PATH.exists():
+        try:
+            previous_audit = json.loads(STATUS_PATH.read_text(encoding="utf-8")).get("auditoria", [])
+        except Exception:
+            previous_audit = []
+    previously_pending = {
+        str(x.get("record_id", "")) for x in previous_audit
+        if x.get("tabela") == ("Sugestões" if kind == "eventos" else "Sugestões de Notícias")
+        and str(x.get("decisao", "")).startswith("pendente")
+    }
+
     def priority(record):
         fields = record.get("fields", {})
         title = " ".join(resolve_suggestion_title(fields, kind).casefold().split())
-        return (0 if (title, kind) in MANUAL_APPROVALS else 1, record.get("createdTime", ""))
+        approved = 0 if (title, kind) in MANUAL_APPROVALS else 1
+        pending = 1 if record.get("id", "") in previously_pending else 0
+        return (approved, pending, record.get("createdTime", ""))
     # Registros com aprovação humana explícita entram primeiro, sem dispensar
     # validação de data, duplicidade, integridade dos campos ou publicação.
     records.sort(key=priority)
@@ -311,7 +329,7 @@ def daily_read(table_id):
         ready.append(record)
         selected += 1
         table_selected += 1
-    print(f"sugestoes_diarias_tabela={table_id}|lidas={len(records)}|selecionadas={len(ready)}")
+    print(f"sugestoes_diarias_tabela={table_id}|lidas={len(records)}|selecionadas={len(ready)}|limite={MAX_RECORDS_PER_TABLE[kind]}|pendencias_anteriores={len(previously_pending)}")
     return ready
 
 pe.airtable_read = daily_read
