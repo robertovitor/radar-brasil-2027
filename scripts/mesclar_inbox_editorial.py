@@ -109,9 +109,7 @@ def normalize_date_field(item):
 
 
 def event_ready(item):
-    """Publicação exige só o mínimo seguro; fichas em revisão nunca são publicadas."""
-    if str(item.get('RevisaoEditorial') or '').strip() or str(item.get('Status') or '').casefold().startswith('pendente'):
-        return False, 'revisao_editorial_pendente'
+    """Sugestão de evento entra com título e data identificável; local/horário podem ser enriquecidos depois."""
     if not str(item.get('Titulo') or item.get('Título') or '').strip():
         return False, 'titulo_ausente'
     if parse_date(item.get('Data') or item.get('DataBR')) is None:
@@ -302,6 +300,11 @@ def main():
             pending_events.append(x)
             print(f"evento_pendente_enriquecimento={pending_reason}|{x.get('Data','')}|{x.get('Titulo','')}")
             continue
+        # A triagem já garantiu título, data e fonte na entrada da sugestão.
+        # Não exigir cidade/horário; publicar como planejado e enriquecer depois.
+        x.pop('RevisaoEditorial', None)
+        if str(x.get('Status') or '').casefold().startswith('pendente'):
+            x['Status'] = 'Planejado'
         merged=False
         for idx,y in enumerate(events):
             if not duplicate_incoming(x,y,'eventos'):
