@@ -221,9 +221,14 @@ def pending_instead_of_silent_reject(fields, kind):
         return reason
     title = resolve_suggestion_title(fields, kind)
     link = str(pe.first(fields, "Fonte ou link", "Link", "URL")).strip()
-    if title and link:
-        return ("PENDENTE_VERIFICACAO: a sugestão possui título e fonte, mas não "
-                "passou nas verificações automáticas; revisão editorial necessária.")
+    details = str(pe.first(fields, "Descrição", "Detalhes", "Observações", "Observacoes", "Mensagem")).strip()
+    date = str(pe.first(fields, "Data informada", "Data", "Data do evento")).strip()
+    city = str(pe.first(fields, "Cidade informada", "Cidade", "Local", "Local informado")).strip()
+    # A entrada é uma sugestão, não um cadastro pronto para publicação:
+    # qualquer pista útil deve ser preservada para enriquecimento/revisão.
+    if any((title, link, details, date, city)):
+        return ("PENDENTE_VERIFICACAO: sugestão recebida com dados parciais; "
+                "complementar e validar antes de eventual publicação.")
     return ""
 
 pe.pending_enrichment_reason = pending_instead_of_silent_reject
