@@ -136,56 +136,52 @@ def _social_page_details(url):
 def _social_enriched_candidate(record, kind):
     fields = record.get('fields', {})
     link = str(pe.first(fields, 'Link', 'URL', 'Fonte ou link')).strip()
-    caption = _social_page_details(link)
+    caption = _social_page_details(link) if link else ''
     if not caption:
-        print(f'social_enrichment_pending={record.get("id","")}|reason=metadata_unavailable')
-        return None
-    # Aceita datas numéricas, datas por extenso e data já informada no formulário.
-    date_match = re.search(r'(?<!\d)([0-3]?\d)[/.-]([01]?\d)(?:[/.-](20\d{2}))?(?!\d)', caption)
+        print(f'social_enrichment_partial={record.get("id","")}|reason=caption_unavailable')
+    # Usa somente dados explicitamente fornecidos no formulário ou encontrados
+    # na legenda. Campos ausentes não impedem a revisão; o validador editorial
+    # original continua decidindo se já há evidência suficiente para publicar.
+    date_match = re.search(r'(?<!\\d)([0-3]?\\d)[/.-]([01]?\\d)[/.-](20\\d{2})(?!\\d)', caption)
     month_names = {'janeiro': 1, 'fevereiro': 2, 'março': 3, 'marco': 3,
                    'abril': 4, 'maio': 5, 'junho': 6, 'julho': 7, 'agosto': 8,
                    'setembro': 9, 'outubro': 10, 'novembro': 11, 'dezembro': 12}
-    long_date = re.search(r'\b([0-3]?\d)\s+de\s+(' + '|'.join(month_names) +
-                          r')(?:\s+de\s+(20\d{2}))?\b', caption, re.I)
+    long_date = re.search(r'\\b([0-3]?\\d)\\s+de\\s+(' + '|'.join(month_names) +
+                          r')(?:\\s+de\\s+(20\\d{2}))?\\b', caption, re.I)
     original_date = str(pe.first(fields, 'Data informada', 'Data', 'Data do evento')).strip()
     parsed_date = ''
     if date_match:
-        parsed_date = f'{int(date_match.group(1)):02d}/{int(date_match.group(2)):02d}/{date_match.group(3) or "2026"}'
-    elif long_date:
-        parsed_date = f'{int(long_date.group(1)):02d}/{month_names[long_date.group(2).casefold()]:02d}/{long_date.group(3) or "2026"}'
-    elif re.fullmatch(r'\d{2}/\d{2}/20\d{2}', original_date):
+        parsed_date = f'{int(date_match.group(1)):02d}/{int(date_match.group(2)):02d}/{date_match.group(3)}'
+    elif long_date and long_date.group(3):
+        parsed_date = f'{int(long_date.group(1)):02d}/{month_names[long_date.group(2).casefold()]:02d}/{long_date.group(3)}'
+    elif re.fullmatch(r'\\d{2}/\\d{2}/20\\d{2}', original_date):
         parsed_date = original_date
-    time_match = re.search(r'(?<!\d)(?:às?\s+|hor[aá]rio\s*[:–-]?\s*)?'
-                           r'([01]?\d|2[0-3])\s*(?:h(?:oras)?|:)\s*([0-5]\d)?\b',
+    time_match = re.search(r'(?<!\\d)(?:às?\\s+|hor[aá]rio\\s*[:–-]?\\s*)?'
+                           r'([01]?\\d|2[0-3])\\s*(?:h(?:oras)?|:)\\s*([0-5]\\d)?\\b',
                            caption, re.I)
-    venue_match = re.search(r'(?:local|onde|endere[cç]o|espa[cç]o|audit[oó]rio)\s*[:–-]\s*([^\n.;]{4,120})',
+    venue_match = re.search(r'(?:local|onde|endere[cç]o|espa[cç]o|audit[oó]rio)\\s*[:–-]\\s*([^\\n.;]{4,120})',
                             caption, re.I)
     city = str(pe.first(fields, 'Cidade informada', 'Cidade')).strip()
-    print(f'social_caption_fields={record.get("id","")}|date={bool(parsed_date)}'
-          f'|time={bool(time_match)}|venue={bool(venue_match)}'
-          f'|city={bool(city)}|city_in_caption={bool(city and pe.norm(city) in pe.norm(caption))}')
-    # Dados fornecidos pelo usuário são válidos como informação declarada.
-    # A cidade é o fallback de local; nunca inventar endereço/estabelecimento.
     suggested_venue = str(pe.first(fields, 'Local', 'Local informado', 'Endereço', 'Endereço informado')).strip()
     venue = suggested_venue or (venue_match.group(1).strip() if venue_match else '') or city
-    if not (parsed_date and city and (time_match or pe.first(fields, 'Hora', 'Horário'))):
-        print(f'social_enrichment_pending={record.get("id","")}|reason=insufficient_verified_fields')
-        return None
     enriched = dict(fields)
-    enriched['Data informada'] = parsed_date
+    if parsed_date:
+        enriched['Data informada'] = parsed_date
     if time_match:
         enriched['Hora'] = f'{int(time_match.group(1)):02d}:{int(time_match.group(2) or 0):02d}'
-    enriched['Local'] = venue
-    print(f'social_enrichment_location_source={record.get("id","")}|source='
-          f'{"suggestion" if suggested_venue else "caption" if venue_match else "suggested_city"}')
+    if venue:
+        enriched['Local'] = venue
+    print(f'social_enrichment_partial_fields={record.get("id","")}|date={bool(parsed_date)}'
+          f'|time={bool(time_match or pe.first(fields, "Hora", "Horário"))}'
+          f'|venue={bool(venue)}|city={bool(city)}')
     item = v54.v5._original_candidate_from_record({'id':record.get('id',''), 'fields':enriched}, kind)
     if item:
-        print(f'social_enrichment_verified={record.get("id","")}|date_time_venue_city=ok')
+        print(f'social_enrichment_verified={record.get("id","")}|editorial_validation=ok')
     return item
 
 def pending_enrichment_reason_social(fields, kind):
     if _social_suggestion_needs_review(fields, kind):
-        return 'PENDENTE_ENRIQUECIMENTO: metadados públicos não confirmaram data, horário, local e cidade; requer leitura da legenda ou imagem.'
+        return 'PENDENTE_ENRIQUECIMENTO: sugestão recebida com dados parciais; complementar/validar antes da publicação.'
     return _previous_pending_enrichment_reason(fields, kind)
 
 def candidate_from_record_social(record, kind):
