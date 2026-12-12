@@ -195,15 +195,20 @@ def daily_processable(fields):
     status = "".join(ch for ch in unicodedata.normalize("NFKD", status)
                      if not unicodedata.combining(ch))
     status = " ".join(status.split())
+    included = pe.first(fields, "Incluído no Radar", "Incluido no Radar",
+                        "Publicada no Radar")
+    # Registros já incorporados não podem consumir as vagas de novas sugestões.
+    if included:
+        return False
     # Estados finais nunca voltam à fila, mesmo que contenham palavras positivas.
     if any(term in status for term in ("recusado", "rejeitado", "duplicado",
-                                       "publicado", "cancelado", "arquivado",
-                                       "nao aprovado", "encerrado")):
+                                       "publicado", "publicada", "cancelado",
+                                       "arquivado", "nao aprovado", "encerrado")):
         return False
     if not status:
         return True
-    # Aceita rótulos compostos dos formulários (ex.: "Em análise editorial",
-    # "Pendente de validação", "Aguardando revisão") sem exigir igualdade exata.
+    # "Aprovado" sem checkbox de publicação continua elegível para reconciliação.
+    # Estados pendentes/em análise são aceitos sem exigir rótulo exato.
     return any(term in status for term in (
         "pendente", "analise", "revisao", "validacao", "aguardando",
         "recebido", "novo", "andamento", "triagem", "aprovado"
@@ -258,7 +263,15 @@ def daily_read(table_id):
         title = " ".join(resolve_suggestion_title(fields, kind).casefold().split())
         approved = 0 if (title, kind) in MANUAL_APPROVALS else 1
         pending = 1 if record.get("id", "") in previously_pending else 0
-        return (approved, pending, record.get("createdTime", ""))
+        try:
+            created = datetime.fromisoformat(
+                str(record.get("createdTime", "")).replace("Z", "+00:00")
+            ).timestamp()
+        except Exception:
+            created = 0
+        # Aprovações editoriais explícitas primeiro; depois novidades mais recentes.
+        # Pendências antigas já avaliadas ficam no fim e não bloqueiam novos envios.
+        return (approved, pending, -created)
     # Registros com aprovação humana explícita entram primeiro, sem dispensar
     # validação de data, duplicidade, integridade dos campos ou publicação.
     records.sort(key=priority)
