@@ -441,7 +441,7 @@ try:
                 "RevisaoEditorial": "Pendente: confirmar data e conteúdo da matéria antes de qualquer publicação."
             }
         current.append(item)
-    inbox_path.write_text(json.dumps(inbox_doc, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    inbox_path.write_text(json.dumps(inbox_doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"sugestoes_encaminhadas_revisao={len(PENDING_INBOX_CAPTURE)}")
 except Exception as exc:
     print(f"sugestoes_inbox_review_write=failed|{type(exc).__name__}")
