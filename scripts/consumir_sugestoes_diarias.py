@@ -18,6 +18,7 @@ ROOT = Path(__file__).resolve().parents[1]
 STATUS_PATH = ROOT / "editorial" / "sugestoes-diarias-status.json"
 PENDING_PATH = ROOT / "editorial" / "sugestoes-pendentes.json"
 PENDING_CAPTURE = []
+PENDING_INBOX_CAPTURE = []
 MAX_PATCHES = 4
 # Prioridade editorial do Radar: três vagas para eventos e uma para notícia.
 # O limite total de quatro registros e quatro PATCHes mantém o orçamento diário.
@@ -175,7 +176,7 @@ def candidate_with_source_title(record, kind):
         title = resolve_suggestion_title(fields, kind)
         details = str(pe.first(fields, "Descrição", "Detalhes", "Observações", "Observacoes", "Mensagem")).strip()
         if any((link, title, details)):
-            PENDING_CAPTURE.append({
+            pending_item = {
                 "record_id": str(record.get("id", "")),
                 "tipo": kind,
                 "titulo": title,
@@ -187,7 +188,13 @@ def candidate_with_source_title(record, kind):
                 "atualizada_em": pe.iso(),
                 "status": "aguardando_enriquecimento",
                 "motivo": "Sugestão recebida com dados parciais; manter para complemento e revisão, sem publicação automática."
-            })
+            }
+            PENDING_CAPTURE.append(pending_item)
+            # Título + link já bastam para abrir uma ficha editorial em revisão.
+            # A inbox do merge mantém datas ausentes/inválidas como pendentes;
+            # portanto isto NÃO aprova nem publica o item.
+            if title and link:
+                PENDING_INBOX_CAPTURE.append(pending_item)
     return candidate
 
 pe.candidate_from_record = candidate_with_source_title
@@ -394,8 +401,54 @@ def daily_read(table_id):
 pe.airtable_read = daily_read
 result = pe.main()
 
-# Persistência independente das sugestões incompletas. Não as mistura à inbox
-# que alimenta a publicação e não faz novas leituras/escritas no Airtable.
+# Encaminha para a inbox de revisão tudo que já tenha título e link, mesmo
+# quando ainda faltem data/local/campos editoriais. O merge editorial reconhece
+# esses registros como pendentes e não os publica até completar os requisitos.
+inbox_path = ROOT / "editorial" / "inbox.json"
+try:
+    inbox_doc = json.loads(inbox_path.read_text(encoding="utf-8")) if inbox_path.exists() else {"eventos": [], "noticias": []}
+    for pending_item in PENDING_INBOX_CAPTURE:
+        kind = pending_item["tipo"]
+        link = pending_item["link"]
+        title = pending_item["titulo"]
+        current = inbox_doc.setdefault(kind, [])
+        duplicate = any(
+            pe.urlnorm(x.get("Link")) == pe.urlnorm(link)
+            or (title and pe.norm(x.get("Titulo")) == pe.norm(title))
+            or str(x.get("OrigemSugestaoID", "")) == pending_item["record_id"]
+            for x in current if isinstance(x, dict)
+        )
+        if duplicate:
+            continue
+        if kind == "eventos":
+            raw_date = pending_item.get("data_informada", "")
+            item = {
+                "ID": "SUG-" + pending_item["record_id"],
+                "OrigemSugestaoID": pending_item["record_id"],
+                "Titulo": title, "Data": raw_date, "DataBR": "",
+                "Status": "Pendente de validação", "Link": link,
+                "Cidade": pending_item.get("cidade_informada", ""),
+                "Observacoes": pending_item.get("detalhes", ""),
+                "RevisaoEditorial": "Pendente: completar data/local e validar a fonte antes de qualquer publicação."
+            }
+        else:
+            item = {
+                "OrigemSugestaoID": pending_item["record_id"],
+                "Titulo": title, "Data": "", "DataBR": "",
+                "Tema": "Copa Feminina 2027", "Veiculo": urllib.parse.urlparse(link).netloc,
+                "Link": link, "Sentimento": "Neutro", "Impacto": "Médio",
+                "Resumo": pending_item.get("detalhes", ""),
+                "RevisaoEditorial": "Pendente: confirmar data e conteúdo da matéria antes de qualquer publicação."
+            }
+        current.append(item)
+    inbox_path.write_text(json.dumps(inbox_doc, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    print(f"sugestoes_encaminhadas_revisao={len(PENDING_INBOX_CAPTURE)}")
+except Exception as exc:
+    print(f"sugestoes_inbox_review_write=failed|{type(exc).__name__}")
+    raise
+
+# Persistência independente das sugestões incompletas. Não faz novas leituras
+# ou escritas no Airtable.
 try:
     previous_pending = json.loads(PENDING_PATH.read_text(encoding="utf-8")) if PENDING_PATH.exists() else {"items": []}
     if not isinstance(previous_pending, dict) or not isinstance(previous_pending.get("items", []), list):
@@ -426,7 +479,7 @@ try:
     status["inbox_itens_adicionados"] = max(0, inbox_after_count - inbox_before_count)
     status["observacoes_operacionais"] = (
         "Leitura diária limitada a exatamente 2 GETs Airtable (1 por tabela) e até 4 PATCHes. "
-        "Estados pendentes/em análise são aceitos; recusados e duplicados permanecem bloqueados. "
+        "Estados pendentes/em análise são aceitos; recusados e duplicados permanecem bloqueados. Itens com título e link entram na inbox como pendentes de validação, nunca como publicação automática. "
         "Telemetria registra o total efetivamente retornado pelas duas tabelas."
     )
     STATUS_PATH.write_text(json.dumps(status, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
