@@ -1,7 +1,7 @@
 {
-  "cycle_id": "20261213-01",
-  "started_at": "2026-12-13T01:40:33-03:00",
-  "completed_at": "2026-12-13T01:41:06-03:00",
+  "cycle_id": "20261213-12",
+  "started_at": "2026-12-13T12:26:16-03:00",
+  "completed_at": "2026-12-13T12:26:44-03:00",
   "stage": "completed",
   "executor": "github-actions-native",
   "airtable_reads_total": 2,
@@ -15,31 +15,49 @@
       "reads": 1
     }
   ],
-  "sugestoes_lidas": 43,
+  "sugestoes_lidas": 46,
   "sugestoes_noticias_lidas": 35,
   "candidatos_publicos": 0,
   "aprovados_novos": 0,
-  "pendentes_enriquecimento": 2,
+  "pendentes_enriquecimento": 4,
   "rejeitados": 0,
   "duplicados": 0,
-  "inbox_itens_adicionados": 1,
+  "inbox_itens_adicionados": 2,
   "inbox_commit_needed": false,
   "auditoria": [
     {
       "origem": "airtable",
       "tabela": "Sugestões",
-      "record_id": "recVZ8b2OEBoKh8DG",
-      "titulo": "",
-      "url": "https://www.ticketsports.com.br/e/F%C3%B3rum-Futebol-Feminino-2-edi%C3%A7%C3%A3o--89198?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJzcnRjBmFwcF9pZA81NjcwNjczNDMzNTI0MjcAAadWZCRGj0vVuIrLDoxTrPuqf5BSQK-4ojJ_q5tQP3awtVKYK3KS9PTI3VoF7Q_aem_ax5dkOijFjCgrraoDyMEnw",
+      "record_id": "rec2IHke2qvUSEK0a",
+      "titulo": "FIFA Fan Festival de Belo Horizonte — Praça da Estação",
+      "url": "https://bh24.com.br/belo-horizonte-fan-festival-copa-mundo-feminina/",
+      "decisao": "pendente_enriquecimento",
+      "motivo": "PENDENTE_VERIFICACAO: sugestão recebida com dados parciais; complementar e validar antes de eventual publicação."
+    },
+    {
+      "origem": "airtable",
+      "tabela": "Sugestões",
+      "record_id": "reckr4vmNwwQel7bT",
+      "titulo": "Brasil x Áustria ou El Salvador — Copa do Mundo Feminina 2027 (fase de grupos)",
+      "url": "https://tpeventos.com.br/copa-do-mundo-feminina-2027-veja-os-grupos-os-jogos-do-brasil-e-quando-comprar-ingressos/",
+      "decisao": "pendente_enriquecimento",
+      "motivo": "PENDENTE_VERIFICACAO: sugestão recebida com dados parciais; complementar e validar antes de eventual publicação."
+    },
+    {
+      "origem": "airtable",
+      "tabela": "Sugestões",
+      "record_id": "recFieT6bOZMMFdfz",
+      "titulo": "Brasil x Coreia do Norte — Copa do Mundo Feminina 2027 (fase de grupos)",
+      "url": "https://tpeventos.com.br/copa-do-mundo-feminina-2027-veja-os-grupos-os-jogos-do-brasil-e-quando-comprar-ingressos/",
       "decisao": "pendente_enriquecimento",
       "motivo": "PENDENTE_VERIFICACAO: sugestão recebida com dados parciais; complementar e validar antes de eventual publicação."
     },
     {
       "origem": "airtable",
       "tabela": "Sugestões de Notícias",
-      "record_id": "reczMd2gh79rOmgCL",
+      "record_id": "rec6NGmITGtAtVt8D",
       "titulo": "",
-      "url": "https://www.instagram.com/reel/DgXsCKhRTCW/?lqvp=MTBid21uNjQ3c2JmNQ==",
+      "url": "https://portal.saladanoticia.com.br/noticia/83451/venda-de-ingressos-para-a-copa-do-mundo-feminina-da-fifa-brasil-2027-comeca-dia-01-12",
       "decisao": "pendente_enriquecimento",
       "motivo": "PENDENTE_ENRIQUECIMENTO: falta título estruturado."
     }
