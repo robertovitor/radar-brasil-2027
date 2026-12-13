@@ -1,7 +1,7 @@
 {
-  "cycle_id": "20261212-18",
-  "started_at": "2026-12-12T18:08:02-03:00",
-  "completed_at": "2026-12-12T18:08:25-03:00",
+  "cycle_id": "20261213-01",
+  "started_at": "2026-12-13T01:40:33-03:00",
+  "completed_at": "2026-12-13T01:41:06-03:00",
   "stage": "completed",
   "executor": "github-actions-native",
   "airtable_reads_total": 2,
@@ -15,34 +15,16 @@
       "reads": 1
     }
   ],
-  "sugestoes_lidas": 3,
-  "sugestoes_noticias_lidas": 1,
+  "sugestoes_lidas": 43,
+  "sugestoes_noticias_lidas": 35,
   "candidatos_publicos": 0,
   "aprovados_novos": 0,
-  "pendentes_enriquecimento": 4,
+  "pendentes_enriquecimento": 2,
   "rejeitados": 0,
   "duplicados": 0,
-  "inbox_itens_adicionados": 0,
+  "inbox_itens_adicionados": 1,
   "inbox_commit_needed": false,
   "auditoria": [
-    {
-      "origem": "airtable",
-      "tabela": "Sugestões",
-      "record_id": "recZAqUVrJHDF51ho",
-      "titulo": "Torneio de Repescagem da Copa do Mundo Feminina 2027 — Áustria x El Salvador define a terceira adversária do Brasil no Grupo A",
-      "url": "https://www.fifa.com/pt/articles/calendario-jogos-copa-do-mundo-feminina-brasil-2027-confirmado",
-      "decisao": "pendente_enriquecimento",
-      "motivo": "PENDENTE_VERIFICACAO: sugestão recebida com dados parciais; complementar e validar antes de eventual publicação."
-    },
-    {
-      "origem": "airtable",
-      "tabela": "Sugestões",
-      "record_id": "recnKmEptVpf6uj2o",
-      "titulo": "Abertura da pré-venda Visa de ingressos da Copa do Mundo Feminina 2027",
-      "url": "https://www.fifa.com/pt/news/articles/copa-mundo-feminina-brasil-grupo-jogos",
-      "decisao": "pendente_enriquecimento",
-      "motivo": "PENDENTE_VERIFICACAO: sugestão recebida com dados parciais; complementar e validar antes de eventual publicação."
-    },
     {
       "origem": "airtable",
       "tabela": "Sugestões",
@@ -55,14 +37,14 @@
     {
       "origem": "airtable",
       "tabela": "Sugestões de Notícias",
-      "record_id": "rec6NGmITGtAtVt8D",
+      "record_id": "reczMd2gh79rOmgCL",
       "titulo": "",
-      "url": "https://portal.saladanoticia.com.br/noticia/83451/venda-de-ingressos-para-a-copa-do-mundo-feminina-da-fifa-brasil-2027-comeca-dia-01-12",
+      "url": "https://www.instagram.com/reel/DgXsCKhRTCW/?lqvp=MTBid21uNjQ3c2JmNQ==",
       "decisao": "pendente_enriquecimento",
       "motivo": "PENDENTE_ENRIQUECIMENTO: falta título estruturado."
     }
   ],
-  "observacoes_operacionais": "Execução nativa GitHub. Exatamente duas leituras Airtable; pendências estruturais são reavaliadas com os mesmos registros já lidos, sem leitura Airtable adicional. Pesquisa pública ampliada em múltiplos eixos via Google News RSS + GDELT, com deduplicação, filtro anti-base, confiança de domínio, validação de conteúdo e trilha de auditoria gravada no pesquisa-status.json.",
+  "observacoes_operacionais": "Leitura diária limitada a exatamente 2 GETs Airtable (1 por tabela) e até 4 PATCHes. Estados pendentes/em análise são aceitos; recusados e duplicados permanecem bloqueados. Itens com título e link entram na inbox como pendentes de validação, nunca como publicação automática. Telemetria registra o total efetivamente retornado pelas duas tabelas.",
   "modo": "publico_e_sugestoes",
   "sugestoes_airtable_suspensas": false
 }
