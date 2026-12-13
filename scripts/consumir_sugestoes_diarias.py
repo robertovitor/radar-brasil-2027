@@ -455,7 +455,28 @@ try:
         previous_pending = {"items": []}
 except Exception:
     previous_pending = {"items": []}
-by_id = {str(x.get("record_id", "")): x for x in previous_pending.get("items", []) if isinstance(x, dict)}
+# Reconcilia a fila antes de persistir: sugestões que já chegaram ao Radar
+# não podem continuar aparecendo como represadas. Eventos usam o ID de origem;
+# notícias usam link ou título normalizado já publicado.
+by_id = {}
+for old_item in previous_pending.get("items", []):
+    if not isinstance(old_item, dict):
+        continue
+    old_id = str(old_item.get("record_id", ""))
+    old_kind = str(old_item.get("tipo", ""))
+    old_link = pe.urlnorm(old_item.get("link", ""))
+    old_title = pe.norm(old_item.get("titulo", ""))
+    already_published = (
+        old_kind == "eventos" and old_id in event_ids
+    ) or (
+        old_kind == "noticias" and (
+            (old_link and old_link in news_links)
+            or (old_title and any(pe.norm(x.get("Titulo", "")) == old_title for x in published_news))
+        )
+    )
+    if not already_published:
+        key = old_id or (old_kind + "|" + str(old_item.get("link", "")) + "|" + str(old_item.get("titulo", "")))
+        by_id[key] = old_item
 for item in PENDING_CAPTURE:
     key = item["record_id"] or (item["tipo"] + "|" + item["link"] + "|" + item["titulo"])
     by_id[key] = item
