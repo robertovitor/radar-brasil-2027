@@ -1,9 +1,10 @@
 name: Consumir sugestões Airtable (diário controlado)
 
 on:
-  # Agendamento diário às 09h20 de Brasília.
+  # Agendamentos às 09h20 e 20h20 de Brasília (UTC-3).
   schedule:
     - cron: '20 12 * * *'
+    - cron: '20 23 * * *'
   workflow_dispatch:
   push:
     branches: [main]
