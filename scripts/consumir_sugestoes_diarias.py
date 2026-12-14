@@ -509,3 +509,5 @@ except Exception as exc:
 
 print(f"sugestoes_diarias_patches={patches}|maximo={MAX_PATCHES}|selecionados={selected}")
 raise SystemExit(result)
+
+# Execução excepcional autorizada em 14/12/2026 para reavaliar sugestões pendentes.
