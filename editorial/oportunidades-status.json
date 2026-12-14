@@ -1,7 +1,7 @@
 {
   "versao": "1.2.1",
-  "inicio": "2026-12-13T22:17:22-03:00",
-  "fim": "2026-12-13T22:18:49-03:00",
+  "inicio": "2026-12-14T12:57:59-03:00",
+  "fim": "2026-12-14T12:59:39-03:00",
   "consultas_airtable": 0,
   "queries": [
     {
@@ -112,7 +112,7 @@
   "feeds": [
     {
       "feed": "https://jobs.fifa.com/postings.json",
-      "resultados": 18
+      "resultados": 16
     }
   ],
   "hubs": [
@@ -175,7 +175,8 @@
     },
     {
       "hub": "https://fortaleza.ce.gov.br/noticias/categoria/esporte-e-lazer",
-      "resultados": 2
+      "resultados": 0,
+      "erro": "HTTPError:HTTP Error 503: Service Unavailable"
     },
     {
       "hub": "https://jogasp.prefeitura.sp.gov.br/",
@@ -201,22 +202,23 @@
       "erro": "HTTPError:HTTP Error 500: Internal Server Error"
     },
     {
-      "hub": "https://www.guiafutfem.com.br/eventos/13-12-2026/12-05-2027",
+      "hub": "https://www.guiafutfem.com.br/eventos/14-12-2026/13-05-2027",
       "resultados": 0,
       "erro": "HTTPError:HTTP Error 403: Forbidden"
     }
   ],
   "urls_avaliadas": 40,
-  "oportunidades_validas_na_execucao": 36,
+  "oportunidades_validas_na_execucao": 34,
   "adicionadas": 0,
-  "atualizadas": 3,
+  "atualizadas": 34,
   "total_arquivo": 111,
   "erros": [
     "hub:https://www.gov.br/esporte/pt-br/acoes-e-programas-1/acoes-e-programas:HTTPError:HTTP Error 401: Unauthorized",
+    "hub:https://fortaleza.ce.gov.br/noticias/categoria/esporte-e-lazer:HTTPError:HTTP Error 503: Service Unavailable",
     "hub:https://prefeitura.sp.gov.br/web/esportes:HTTPError:HTTP Error 403: Forbidden",
     "hub:https://prefeitura.pbh.gov.br/esportes:HTTPError:HTTP Error 404: Not Found",
     "hub:https://cepe.usp.br/courses/:HTTPError:HTTP Error 500: Internal Server Error",
-    "hub:https://www.guiafutfem.com.br/eventos/13-12-2026/12-05-2027:HTTPError:HTTP Error 403: Forbidden",
+    "hub:https://www.guiafutfem.com.br/eventos/14-12-2026/13-05-2027:HTTPError:HTTP Error 403: Forbidden",
     "page:https://www.cbf.com.br/cbfacademy/pt-br/cursos/73-caracteristicas-do-treinamento-do-futebol-feminino-no-brasil:HTTPError:HTTP Error 404: Not Found"
   ],
   "isolamento": {
