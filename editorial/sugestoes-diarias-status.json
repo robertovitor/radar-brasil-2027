@@ -1,7 +1,7 @@
 {
-  "cycle_id": "20261213-12",
-  "started_at": "2026-12-13T12:26:57-03:00",
-  "completed_at": "2026-12-13T12:27:18-03:00",
+  "cycle_id": "20261214-00",
+  "started_at": "2026-12-14T00:51:32-03:00",
+  "completed_at": "2026-12-14T00:51:58-03:00",
   "stage": "completed",
   "executor": "github-actions-native",
   "airtable_reads_total": 2,
@@ -19,7 +19,7 @@
   "sugestoes_noticias_lidas": 35,
   "candidatos_publicos": 0,
   "aprovados_novos": 0,
-  "pendentes_enriquecimento": 4,
+  "pendentes_enriquecimento": 1,
   "rejeitados": 0,
   "duplicados": 0,
   "inbox_itens_adicionados": 0,
@@ -33,33 +33,6 @@
       "url": "https://www.ticketsports.com.br/e/F%C3%B3rum-Futebol-Feminino-2-edi%C3%A7%C3%A3o--89198?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJzcnRjBmFwcF9pZA81NjcwNjczNDMzNTI0MjcAAadWZCRGj0vVuIrLDoxTrPuqf5BSQK-4ojJ_q5tQP3awtVKYK3KS9PTI3VoF7Q_aem_ax5dkOijFjCgrraoDyMEnw",
       "decisao": "pendente_enriquecimento",
       "motivo": "PENDENTE_VERIFICACAO: sugestão recebida com dados parciais; complementar e validar antes de eventual publicação."
-    },
-    {
-      "origem": "airtable",
-      "tabela": "Sugestões",
-      "record_id": "rec2IHke2qvUSEK0a",
-      "titulo": "FIFA Fan Festival de Belo Horizonte — Praça da Estação",
-      "url": "https://bh24.com.br/belo-horizonte-fan-festival-copa-mundo-feminina/",
-      "decisao": "pendente_enriquecimento",
-      "motivo": "PENDENTE_VERIFICACAO: sugestão recebida com dados parciais; complementar e validar antes de eventual publicação."
-    },
-    {
-      "origem": "airtable",
-      "tabela": "Sugestões",
-      "record_id": "reckr4vmNwwQel7bT",
-      "titulo": "Brasil x Áustria ou El Salvador — Copa do Mundo Feminina 2027 (fase de grupos)",
-      "url": "https://tpeventos.com.br/copa-do-mundo-feminina-2027-veja-os-grupos-os-jogos-do-brasil-e-quando-comprar-ingressos/",
-      "decisao": "pendente_enriquecimento",
-      "motivo": "PENDENTE_VERIFICACAO: sugestão recebida com dados parciais; complementar e validar antes de eventual publicação."
-    },
-    {
-      "origem": "airtable",
-      "tabela": "Sugestões de Notícias",
-      "record_id": "reczMd2gh79rOmgCL",
-      "titulo": "",
-      "url": "https://www.instagram.com/reel/DgXsCKhRTCW/?lqvp=MTBid21uNjQ3c2JmNQ==",
-      "decisao": "pendente_enriquecimento",
-      "motivo": "PENDENTE_ENRIQUECIMENTO: falta título estruturado."
     }
   ],
   "observacoes_operacionais": "Leitura diária limitada a exatamente 2 GETs Airtable (1 por tabela) e até 4 PATCHes. Estados pendentes/em análise são aceitos; recusados e duplicados permanecem bloqueados. Itens com título e link entram na inbox como pendentes de validação, nunca como publicação automática. Telemetria registra o total efetivamente retornado pelas duas tabelas.",
