@@ -1,7 +1,7 @@
 {
-  "cycle_id": "20261215-07",
-  "started_at": "2026-12-15T07:09:26-03:00",
-  "completed_at": "2026-12-15T07:09:49-03:00",
+  "cycle_id": "20261215-09",
+  "started_at": "2026-12-15T09:46:15-03:00",
+  "completed_at": "2026-12-15T09:46:51-03:00",
   "stage": "completed",
   "executor": "github-actions-native",
   "airtable_reads_total": 2,
@@ -15,24 +15,51 @@
       "reads": 1
     }
   ],
-  "sugestoes_lidas": 49,
+  "sugestoes_lidas": 52,
   "sugestoes_noticias_lidas": 36,
   "candidatos_publicos": 0,
   "aprovados_novos": 0,
-  "pendentes_enriquecimento": 1,
+  "pendentes_enriquecimento": 4,
   "rejeitados": 0,
   "duplicados": 0,
-  "inbox_itens_adicionados": 0,
+  "inbox_itens_adicionados": 3,
   "inbox_commit_needed": false,
   "auditoria": [
     {
       "origem": "airtable",
       "tabela": "Sugestões",
-      "record_id": "recVZ8b2OEBoKh8DG",
-      "titulo": "",
-      "url": "https://www.ticketsports.com.br/e/F%C3%B3rum-Futebol-Feminino-2-edi%C3%A7%C3%A3o--89198?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJzcnRjBmFwcF9pZA81NjcwNjczNDMzNTI0MjcAAadWZCRGj0vVuIrLDoxTrPuqf5BSQK-4ojJ_q5tQP3awtVKYK3KS9PTI3VoF7Q_aem_ax5dkOijFjCgrraoDyMEnw",
+      "record_id": "recb2Fv5Fd2D23Aio",
+      "titulo": "FIFA Fan Festival de Porto Alegre — Parque Harmonia",
+      "url": "https://www.vemzonanorte.com.br/noticia/3033706/parque-harmonia-recebe-representantes-da-fifa-para-vistoria-do-fifa-fan-festival",
       "decisao": "pendente_enriquecimento",
       "motivo": "PENDENTE_VERIFICACAO: sugestão recebida com dados parciais; complementar e validar antes de eventual publicação."
+    },
+    {
+      "origem": "airtable",
+      "tabela": "Sugestões",
+      "record_id": "recjnRaVEe85tym9Z",
+      "titulo": "FIFA Fan Festival de Salvador — Praça Maria Felipa",
+      "url": "https://salvador.ba.gov.br/contagem-regressiva-falta-um-ano-para-salvador-receber-a-copa-do-mundo-feminina-da-fifa-2027/",
+      "decisao": "pendente_enriquecimento",
+      "motivo": "PENDENTE_VERIFICACAO: sugestão recebida com dados parciais; complementar e validar antes de eventual publicação."
+    },
+    {
+      "origem": "airtable",
+      "tabela": "Sugestões",
+      "record_id": "recHajbjWpX1jghWm",
+      "titulo": "Último amistoso da Seleção Brasileira Feminina antes da Copa do Mundo Feminina 2027 (data a confirmar)",
+      "url": "https://www.cbf.com.br/a-cbf/noticias/a/cbf-apresenta-balanco-do-primeiro-ano-de-gestao-e-detalha-planejamento-das-selecoes-para-os-ciclos-de-2027-e-2030",
+      "decisao": "pendente_enriquecimento",
+      "motivo": "PENDENTE_VERIFICACAO: sugestão recebida com dados parciais; complementar e validar antes de eventual publicação."
+    },
+    {
+      "origem": "airtable",
+      "tabela": "Sugestões de Notícias",
+      "record_id": "reczMd2gh79rOmgCL",
+      "titulo": "",
+      "url": "https://www.instagram.com/reel/DgXsCKhRTCW/?lqvp=MTBid21uNjQ3c2JmNQ==",
+      "decisao": "pendente_enriquecimento",
+      "motivo": "PENDENTE_ENRIQUECIMENTO: falta título estruturado."
     }
   ],
   "observacoes_operacionais": "Leitura diária limitada a exatamente 2 GETs Airtable (1 por tabela) e até 4 PATCHes. Estados pendentes/em análise são aceitos; recusados e duplicados permanecem bloqueados. Itens com título e link entram na inbox como pendentes de validação, nunca como publicação automática. Telemetria registra o total efetivamente retornado pelas duas tabelas.",
