@@ -100,6 +100,31 @@ select,input{width:100%;margin-top:4px;border:1px solid var(--border);border-rad
   }
 }
 
+
+/* Correção desktop: manter as quatro ações da navegação na mesma linha. */
+@media(min-width:821px){
+  .header-inner{display:flex!important;flex-direction:row!important;align-items:center!important}
+  .view-tabs{
+    display:flex!important;
+    flex-direction:row!important;
+    flex-wrap:nowrap!important;
+    align-items:center!important;
+    justify-content:center!important;
+    gap:8px!important;
+    width:auto!important;
+    min-width:0!important;
+    margin:0!important;
+  }
+  .view-tabs .tab-button,
+  .view-tabs .instagram-icon-link{
+    display:flex!important;
+    flex:0 0 auto!important;
+    width:auto!important;
+    min-width:max-content!important;
+    white-space:nowrap!important;
+  }
+}
+
 </style>
 </head><body><section class="hero-banner" aria-label="Radar Brasil 2027"><div class="hero-banner-inner"><img src="./cabecalho.png?v=20260909c" alt="Radar Brasil 2027 — Todo o futebol feminino, em todo o Brasil"></div></section>
 <header><div class="header-inner"><div><h1>Radar Brasil 2027</h1><p>Monitoramento de eventos, notícias e oportunidades do Mundial Feminino 2027</p></div><nav class="view-tabs" aria-label="Seções"><button class="tab-button active" id="tabEventos" type="button">Mapa e Eventos</button><button class="tab-button" id="tabNoticias" type="button">Notícias</button><button class="tab-button" id="tabOportunidades" type="button">Oportunidades</button><a id="instagramIcon" class="instagram-icon-link" href="https://www.instagram.com/radarfutebolfeminino2027/" target="_blank" rel="noopener noreferrer" aria-label="Instagram do Radar Brasil 2027" title="Instagram do Radar Brasil 2027"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9a5.5 5.5 0 0 1-5.5 5.5h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2zm0 2A3.5 3.5 0 0 0 4 7.5v9A3.5 3.5 0 0 0 7.5 20h9a3.5 3.5 0 0 0 3.5-3.5v-9A3.5 3.5 0 0 0 16.5 4h-9zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm5.5-3a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5z"/></svg></a></nav></div></header>
