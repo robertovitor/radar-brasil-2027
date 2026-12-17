@@ -1,7 +1,7 @@
 {
-  "cycle_id": "20261216-03",
-  "started_at": "2026-12-16T03:14:10-03:00",
-  "completed_at": "2026-12-16T03:14:33-03:00",
+  "cycle_id": "20261217-00",
+  "started_at": "2026-12-17T00:17:51-03:00",
+  "completed_at": "2026-12-17T00:18:35-03:00",
   "stage": "completed",
   "executor": "github-actions-native",
   "airtable_reads_total": 2,
@@ -15,24 +15,51 @@
       "reads": 1
     }
   ],
-  "sugestoes_lidas": 52,
+  "sugestoes_lidas": 55,
   "sugestoes_noticias_lidas": 36,
   "candidatos_publicos": 0,
   "aprovados_novos": 0,
-  "pendentes_enriquecimento": 1,
+  "pendentes_enriquecimento": 4,
   "rejeitados": 0,
   "duplicados": 0,
-  "inbox_itens_adicionados": 0,
+  "inbox_itens_adicionados": 3,
   "inbox_commit_needed": false,
   "auditoria": [
     {
       "origem": "airtable",
       "tabela": "Sugestões",
-      "record_id": "recVZ8b2OEBoKh8DG",
-      "titulo": "",
-      "url": "https://www.ticketsports.com.br/e/F%C3%B3rum-Futebol-Feminino-2-edi%C3%A7%C3%A3o--89198?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJzcnRjBmFwcF9pZA81NjcwNjczNDMzNTI0MjcAAadWZCRGj0vVuIrLDoxTrPuqf5BSQK-4ojJ_q5tQP3awtVKYK3KS9PTI3VoF7Q_aem_ax5dkOijFjCgrraoDyMEnw",
+      "record_id": "recUOhGnhqEsxeoXa",
+      "titulo": "FIFA Fan Festival de Fortaleza — Praia de Iracema",
+      "url": "https://outdoors.dados.rio.br/help.html",
       "decisao": "pendente_enriquecimento",
       "motivo": "PENDENTE_VERIFICACAO: sugestão recebida com dados parciais; complementar e validar antes de eventual publicação."
+    },
+    {
+      "origem": "airtable",
+      "tabela": "Sugestões",
+      "record_id": "recPsFGZIW60T1u1a",
+      "titulo": "FIFA Fan Festival de Brasília — Torre de TV",
+      "url": "https://www.gov.br/secom/pt-br/acompanhe-a-secom/noticias/2026/11/cidades-sede-detalham-os-preparativos-para-a-copa-do-mundo-feminina-da-fifa-2027",
+      "decisao": "pendente_enriquecimento",
+      "motivo": "PENDENTE_VERIFICACAO: sugestão recebida com dados parciais; complementar e validar antes de eventual publicação."
+    },
+    {
+      "origem": "airtable",
+      "tabela": "Sugestões",
+      "record_id": "recL2zTxrByMeNncp",
+      "titulo": "FIFA Fan Fest do Recife — Cais da Alfândega",
+      "url": "https://marciodidier.com.br/2026/12/11/recife-copa-do-mundo-preparativos/",
+      "decisao": "pendente_enriquecimento",
+      "motivo": "PENDENTE_VERIFICACAO: sugestão recebida com dados parciais; complementar e validar antes de eventual publicação."
+    },
+    {
+      "origem": "airtable",
+      "tabela": "Sugestões de Notícias",
+      "record_id": "reczMd2gh79rOmgCL",
+      "titulo": "",
+      "url": "https://www.instagram.com/reel/DgXsCKhRTCW/?lqvp=MTBid21uNjQ3c2JmNQ==",
+      "decisao": "pendente_enriquecimento",
+      "motivo": "PENDENTE_ENRIQUECIMENTO: falta título estruturado."
     }
   ],
   "observacoes_operacionais": "Leitura diária limitada a exatamente 2 GETs Airtable (1 por tabela) e até 4 PATCHes. Estados pendentes/em análise são aceitos; recusados e duplicados permanecem bloqueados. Itens com título e link entram na inbox como pendentes de validação, nunca como publicação automática. Telemetria registra o total efetivamente retornado pelas duas tabelas.",
