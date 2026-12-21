@@ -1,7 +1,7 @@
 {
   "versao": "1.2.1",
-  "inicio": "2026-12-20T19:38:59-03:00",
-  "fim": "2026-12-20T19:40:13-03:00",
+  "inicio": "2026-12-20T23:30:37-03:00",
+  "fim": "2026-12-20T23:32:23-03:00",
   "consultas_airtable": 0,
   "queries": [
     {
@@ -184,12 +184,13 @@
     },
     {
       "hub": "https://prefeitura.sp.gov.br/web/esportes",
-      "resultados": 6
+      "resultados": 0,
+      "erro": "HTTPError:HTTP Error 403: Forbidden"
     },
     {
       "hub": "https://prefeitura.pbh.gov.br/esportes",
       "resultados": 0,
-      "erro": "HTTPError:HTTP Error 404: Not Found"
+      "erro": "TimeoutError:The read operation timed out"
     },
     {
       "hub": "https://www.futebolpaulista.com.br/Noticias",
@@ -214,7 +215,8 @@
   "erros": [
     "hub:https://www.gov.br/esporte/pt-br/acoes-e-programas-1/acoes-e-programas:HTTPError:HTTP Error 401: Unauthorized",
     "hub:https://fortaleza.ce.gov.br/noticias/categoria/esporte-e-lazer:HTTPError:HTTP Error 503: Service Unavailable",
-    "hub:https://prefeitura.pbh.gov.br/esportes:HTTPError:HTTP Error 404: Not Found",
+    "hub:https://prefeitura.sp.gov.br/web/esportes:HTTPError:HTTP Error 403: Forbidden",
+    "hub:https://prefeitura.pbh.gov.br/esportes:TimeoutError:The read operation timed out",
     "hub:https://cepe.usp.br/courses/:HTTPError:HTTP Error 500: Internal Server Error",
     "hub:https://www.guiafutfem.com.br/eventos/20-12-2026/19-05-2027:HTTPError:HTTP Error 403: Forbidden",
     "page:https://www.cbf.com.br/cbfacademy/pt-br/cursos/73-caracteristicas-do-treinamento-do-futebol-feminino-no-brasil:HTTPError:HTTP Error 404: Not Found"
