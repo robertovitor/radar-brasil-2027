@@ -1,34 +1,26 @@
 {
-  "cycle_id": "20261222-06",
-  "started_at": "2026-12-22T06:15:18-03:00",
-  "completed_at": "2026-12-22T06:18:42-03:00",
+  "cycle_id": "20261222-14",
+  "started_at": "2026-12-22T14:00:11-03:00",
+  "completed_at": "2026-12-22T14:07:37-03:00",
   "stage": "completed",
   "executor": "github-actions-native",
   "airtable_reads_total": 0,
   "airtable_reads": [],
   "sugestoes_lidas": 0,
   "sugestoes_noticias_lidas": 0,
-  "candidatos_publicos": 143,
-  "aprovados_novos": 3,
+  "candidatos_publicos": 154,
+  "aprovados_novos": 4,
   "pendentes_enriquecimento": 0,
-  "rejeitados": 140,
+  "rejeitados": 150,
   "duplicados": 0,
-  "inbox_itens_adicionados": 3,
+  "inbox_itens_adicionados": 4,
   "inbox_commit_needed": true,
   "auditoria": [
     {
       "origem": "google-news",
-      "titulo": "Visa abre pré-venda exclusiva da Copa feminina de 2027 para seus clientes - Live Marketing News",
-      "fonte": "Live Marketing News",
-      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPVllCQ0FyV2FDME0wRmlhektqWERvZUZEaWtUVHNCM0tseWlqbElGQnJYVXBJWFAxNzFoSGRPd1FxZ0ZrSklTM29KcWNTMUEyNm43SGFaZnBJSkxVbUpzVlNZX1RScmdIRUNoVFE0VFNUeU1UbjJWN0liYlkwNTF5V05HNC1JenFO?oc=5",
-      "decisao": "duplicado",
-      "motivo": "Duplicado dentro da própria coleta pública."
-    },
-    {
-      "origem": "google-news",
-      "titulo": "Livro resgata pioneiras e proibição do futebol feminino no Brasil | Repórter Brasil | TV Brasil | Esportes - TV Brasil |",
-      "fonte": "TV Brasil |",
-      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQZmhNa1JxcVpIWGRWNHR4QkIyWHhoVnk4Rm83OFlDaWFhckhONjR4TDVLRzQtWmVxT1E2S3MyeUt1a19UdXJBN2I5SHBEazVNczdab3NRRUxsRmtsZzNrX1NDd2dadEhzNjJDclowUGh1cXkta0VuNHdKZEtzMC1WaEZ3eEl0N295Wk82d0dSVnJIZXZQMmt1ZUdIdDY1cGtILUJ6VHAzZ3JaS0dlcGxIcEVpYUNsWW91?oc=5",
+      "titulo": "Fifa abre venda geral de ingressos para a Copa do Mundo Feminina 2027 - Grupo Chiru",
+      "fonte": "Grupo Chiru",
+      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPZ0RxeEtjYnhjRGprQlRkUExvZ0NTMlpLT3JWbnozakhtQjhIMDNYMTZOUkhHZ2pKTVhCakc2d0JuWGZjM0F1d1ZLbElXQ0s4cDhPOEFtM05rRU40NU5YUW82cXR2d3YwdGc0MmdDNE5HZG9tN0FhelM5N2xQbko3ZHFhd1JiUFFiZzhxREx5RWZNM2QzUHhtMGlkWVkzbk1QQkoyemNQWVMzdw?oc=5",
       "decisao": "rejeitado",
       "motivo": "Não foi possível resolver para uma URL editorial de domínio confiável."
     },
@@ -42,33 +34,17 @@
     },
     {
       "origem": "google-news",
-      "titulo": "Fifa abre venda de novos ingressos para os 64 jogos da Copa Feminina de 2027 - A Crítica de Campo Grande",
-      "fonte": "A Crítica de Campo Grande",
-      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNTUUwdkdKTjh4U0xWaVVEcVZMNFNhTk1VYXBYU3JqamVjYnp4NHhmTWI2U3h5dFoyME15Y2N3Sl9zV3hHMVFfdFpFYlBNZDBUZ3JHeUVKSm1MX3EzVU5qMFcwY3lmVFFhRzd1enZ0a0haNERCRlVJMkJhYjgzNGh0ZUNJWTBSN2Fo?oc=5",
+      "titulo": "FIFA autoriza presença de Zanara, mascote oficial da Copa do Mundo Feminina 2027, na final da Copa Maria Bonita Petrobras - Correio dos Municípios",
+      "fonte": "Correio dos Municípios",
+      "url": "https://news.google.com/rss/articles/CBMikgJBVV95cUxPWFgyMlR1ZTJJeGQ1SWhMdldCS3JFcjk5S1oxMThwTzU2djYwOVIzRXVQRW53NUFYUmNBSzlQWTZNY0RYQTlwRmtKYkNxTG1Xejc1NVlGU0k3cEJhNkx0aDJtRkM0ZUJ6OFNDRVN5eVNBcDNNbU4wczlIU2JnUWtiRzJaWFV5b3pHYnhUc0FNa3VtWFEzcFFDRURodzUzSXFaUkY2WHg4bF9WMkdkZzF0U2QyZkJKSklHNGk2LXcyd1p6cU9PcnBIeXEwQV9VZHBtZGFwdWlhbWFSOGtQeUE3cmd5OE53MHlISUU4a2tpLWQ2NHZyQ1JiY2xFeWpuSmZhdFNEUDI2aDRuY3lyNXpKNnBn?oc=5",
       "decisao": "rejeitado",
       "motivo": "Não foi possível resolver para uma URL editorial de domínio confiável."
     },
     {
       "origem": "google-news",
-      "titulo": "Copa 2027: Coreia do Sul visita estádios de Belém para definir sede de treinos - O Liberal",
-      "fonte": "O Liberal",
-      "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNWlV2blhUaFJXREJhTjNlNDAweU9abXJ0YUEwTVp0MzUxS21vck9CQktrd2JfdWx6VVlWNTd4Y3NreDExaHJrSEg0QmZkUU9VbjNFWHExcGZXa2dVWk5wWmhLMEJzT3NmeXZWUS14Um9VcXQ0d2NfUFBRM0ppNFg2Z2ZlT3pDVExsWWRvYk5uUUpEcXpEb3pIRlp3a0tTSURvOWg4RndoX05ReGl0ZG1qdFJtdmxIanI2MUtxN3R4bkxmeWhO?oc=5",
-      "decisao": "rejeitado",
-      "motivo": "Não foi possível resolver para uma URL editorial de domínio confiável."
-    },
-    {
-      "origem": "google-news",
-      "titulo": "Copa do Mundo Feminina tem novo lote de ingressos para todos os 64 jogos - Olimpíada Todo Dia",
-      "fonte": "Olimpíada Todo Dia",
-      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQQ00yajZsQ1oyM2ZjZ1c0MmN2cVVSUzVWVUN0bXBpNFBNLTZuLVp3eTNHSlVrckNXZmpnS2p1RnZmV1JzVUZyeUJ2cGlpUFhGWGxTT2JpXzhOaVRaMjIxUEhsZmtQN2ptTi10YW5ENmp2TThjZVhOWGpfaTJtaGFmN1JQV2oxOEZTOVRUbG9pcHk3bkk?oc=5",
-      "decisao": "rejeitado",
-      "motivo": "Não foi possível resolver para uma URL editorial de domínio confiável."
-    },
-    {
-      "origem": "google-news",
-      "titulo": "Copa do Mundo Feminina 2027 abre nova etapa de venda de ingressos nesta segunda - Amazonas1",
-      "fonte": "Amazonas1",
-      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNaEJIWWE1ODU4b0s1QW5IN1FmbGpnY3pPQUVUM3AwbXFjUTd3T0tEREtMcXJkSnRJbk9GMFliNUc0dFV2OGh1QW82ZHdwbmF5RHB2S2VfZGUteFNJeW9yV282N0l4Z3JjdG5LdEgwcF9ZcDdLdjVkbkhMakhSc3pMcHVlZ0FPaTE1bERVeFBIZjdrWUd4N0Y0ajJPYmp5V08yWVIxNlRIWGY?oc=5",
+      "titulo": "FIFA libera ingressos para Copa Feminina 2027; jogos do Brasil têm alta procura - O POTI",
+      "fonte": "O POTI",
+      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPZ0ZNc2poRnB0NkV2em5ITFJpemE3eTFlMkVEZmg4SVNXVERxdVFnWG4yamJTeWRvZUExYTNOYUc1Z2I3UXJTRXd5OE81XzQzSXVLOTlQelVNUXhRUGhZdUdidnlPLUw0WFlKU19rVE1aMG5USE1pSnJtdjMwNUxYNGZiajQtRUVQUXktNTNOcVFIZG8tNThYUms4bG5JVlpJLVE?oc=5",
       "decisao": "rejeitado",
       "motivo": "Não foi possível resolver para uma URL editorial de domínio confiável."
     },
@@ -82,9 +58,9 @@
     },
     {
       "origem": "google-news",
-      "titulo": "Futebol: FIFA abre terceira fase de vendas para a Copa Feminina 2027 Nova etapa disponibiliza ingressos para os 64 jogos no Brasil, incluindo abertura e final; compras são feitas pelo site oficial da entidade - Portal Terra da Luz",
-      "fonte": "Portal Terra da Luz",
-      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQLWJoUFlXUmVTTVNTR1d1VW4ybW8yUDIyQWR6X1hpZDVIZkVhNm9HTmNoV2Jua2RvYlVrNHhKMkxLWHk0Q28zYWxCZDlfa1NWMmxxcTFjY2dIMWI0VUVEcDJiSDh0dzFyeEU4Sjk0ekVHVVlwVTIyM1p1dXIwQkFrMjFZdkhBY0VRNkdJODlMczJkQUV5UUdXQ3UxbEItcmw2VFlzZDRXQTg0NzI0TXpvVFh4N1JhM2UzTkRKSQ?oc=5",
+      "titulo": "Curuzu entra no radar internacional para a Copa Feminina 2027 - DOL",
+      "fonte": "DOL",
+      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQTE03MkpyQ1Zvakp1SWZCUlh2ZWl2UHRJLUZVaXRDTzlQWGM5ZnNobFJKSmttenB0eDRVc1puZ09xV2hXaFRPUlUwa25kOTkxbjliMDgtQkF2N3l6ZFdDMEhyOEVJcFdLd0ZtMEVGX290bUpBZ3VSVUZ5bzlNSVM1SUpZMnhxR2tQZEZZMjVNYWZPcmVldTNDdWpFRmZQaFUtd2N5OFUzc9IBrwFBVV95cUxOQmRUZVNiZjZ3VU5SSTBkZ0FCY0V4Y2I0WHNZaXJ4MTU5cEp3cnhYOF9kdDF0TXQzZ2FRamNzM3lfVm5aZFJZRHdCekNVY2lTLWpIaUtTQjBDWHMzcVplYlBvdmk3Y3g5azFzcHBpUGl0UmJ2Vkg2ZHRWRkdCYXM4VDdWdWFBVFppQ2p1NlRsUU8yV1ppREM5NXY2RXZGeXJVX01Fd2NzcWZhWGstZjBF?oc=5",
       "decisao": "rejeitado",
       "motivo": "Não foi possível resolver para uma URL editorial de domínio confiável."
     },
@@ -194,25 +170,25 @@
     },
     {
       "origem": "google-news",
+      "titulo": "Representante da Coreia do Sul visita a Curuzu de olho na Copa Feminina 2027 - DOL",
+      "fonte": "DOL",
+      "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNdkRKR2gtRHhjeEFTME85akJyeXMxdUJoYlZLVGQteUEzbjBUcGdGSS12WUVYRFUzeWk3S2U4U2pJblJULUp2WG4xcTRyYTA4VlpLT3JzRUVJb3lTRGptR1BHcDk0NU96ZzR0c3FrckFSMnVvUjhJa2REcGNDcVFHei11Nm1hQ1lGZThmdzlvZGpCcEZ4dTlicXA5RVpYcERFeHZFMDU1LTlJd2Q2ckJyWVpEQmNQLTVqbWRlSmlUaGRNR0nSAcMBQVVfeXFMTXZESkdoLUR4Y3hBUzBPOWpCcnlzMXVCaGJWS1RkLXlBM24wVHBnRkktdllFWERVM3lpN0tlOFNqSW5SVC1KdlhuMXE0cmEwOFZaS09yc0VFSW95U0RqbUdQR3A5NDVPemc0dHNxa3JBUjJ1b1I4SWtkRHBjQ3FRR3otdTZtYUNZRmU4Znc5b2RqQnBGeHU5YnFwOUVaWHBERXh2RTA1NS05SXdkNnJCcllaREJjUC01am1kZUppVGhkTUdJ?oc=5",
+      "decisao": "rejeitado",
+      "motivo": "Não foi possível resolver para uma URL editorial de domínio confiável."
+    },
+    {
+      "origem": "google-news",
+      "titulo": "Copa 2027: Coreia do Sul visita estádios de Belém para definir sede de treinos - O Liberal",
+      "fonte": "O Liberal",
+      "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNWlV2blhUaFJXREJhTjNlNDAweU9abXJ0YUEwTVp0MzUxS21vck9CQktrd2JfdWx6VVlWNTd4Y3NreDExaHJrSEg0QmZkUU9VbjNFWHExcGZXa2dVWk5wWmhLMEJzT3NmeXZWUS14Um9VcXQ0d2NfUFBRM0ppNFg2Z2ZlT3pDVExsWWRvYk5uUUpEcXpEb3pIRlp3a0tTSURvOWg4RndoX05ReGl0ZG1qdFJtdmxIanI2MUtxN3R4bkxmeWhO?oc=5",
+      "decisao": "rejeitado",
+      "motivo": "Não foi possível resolver para uma URL editorial de domínio confiável."
+    },
+    {
+      "origem": "google-news",
       "titulo": "Terceira fase de ingressos da Copa Feminina 2027 começa com sete jogos em Salvador - Portal Salvador FM",
       "fonte": "Portal Salvador FM",
       "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQQVdGYS1XVjRUb3NxaWtmSlJMS1d0TlFscFdnWndXRmdyZU4xUVNqZFJQQURlSlVNNVU2MEZ1cjhITE84M1ViUnppall0VDFWZDJzNFZZRkVDQmliNFpNemd1T1NVWHVJSERFZGlzRzJjTG5iVGpuUzdrR3ppQ1U5M21VendNcEpySUR2ckZvMlZXdGZfX1NZTnpVSFJBRklMWGZQakN6aHFwekxtcUF5VDVRbFV1VGJJZVhUQUNGNA?oc=5",
-      "decisao": "rejeitado",
-      "motivo": "Não foi possível resolver para uma URL editorial de domínio confiável."
-    },
-    {
-      "origem": "google-news",
-      "titulo": "Copa Feminina de 2027: Fifa abre venda de ingressos para público geral - D24AM",
-      "fonte": "D24AM",
-      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNbDYwdzhoS2EzTkx2RjFVanRQcGcwTUk5S1lSTHdITEx0Nko5dW9lR2lIMU03djczYUFZR3lScEJHXzBNNC12ZExuZ25sdUZsWTlJZWRGbWtudEo5YUJ1d2dmTGt3bTRQWGxOVUlmSEVJQXhpdk43WUhXVnJMcktTdmtoS29Td1NKLVpsZXZ5UEpSendOUFJLSnNaTXc5YXBISm05eU5ud3M?oc=5",
-      "decisao": "rejeitado",
-      "motivo": "Não foi possível resolver para uma URL editorial de domínio confiável."
-    },
-    {
-      "origem": "google-news",
-      "titulo": "Copa do Mundo Feminina 2027 coloca Nordeste em vitrine internacional do turismo - Portal NE9",
-      "fonte": "Portal NE9",
-      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBqcFRNV3o0WW13REwwNnZiMmVOcXQ4N1dPV3BiazRsbTJHa2otdmpRRmFvaVYzTFdseEZyZ2FpVjBmTXRZLWJaYjFicFVNU3dEbUNIdGJCUkRSdTdDUi1rdDFTZmxJdw?oc=5",
       "decisao": "rejeitado",
       "motivo": "Não foi possível resolver para uma URL editorial de domínio confiável."
     },
@@ -242,6 +218,22 @@
     },
     {
       "origem": "google-news",
+      "titulo": "Copa do Mundo Feminina 2027 coloca Nordeste em vitrine internacional do turismo - Portal NE9",
+      "fonte": "Portal NE9",
+      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBqcFRNV3o0WW13REwwNnZiMmVOcXQ4N1dPV3BiazRsbTJHa2otdmpRRmFvaVYzTFdseEZyZ2FpVjBmTXRZLWJaYjFicFVNU3dEbUNIdGJCUkRSdTdDUi1rdDFTZmxJdw?oc=5",
+      "decisao": "rejeitado",
+      "motivo": "Não foi possível resolver para uma URL editorial de domínio confiável."
+    },
+    {
+      "origem": "google-news",
+      "titulo": "Futebol: FIFA abre terceira fase de vendas para a Copa Feminina 2027 Nova etapa disponibiliza ingressos para os 64 jogos no Brasil, incluindo abertura e final; compras são feitas pelo site oficial da entidade - Portal Terra da Luz",
+      "fonte": "Portal Terra da Luz",
+      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQLWJoUFlXUmVTTVNTR1d1VW4ybW8yUDIyQWR6X1hpZDVIZkVhNm9HTmNoV2Jua2RvYlVrNHhKMkxLWHk0Q28zYWxCZDlfa1NWMmxxcTFjY2dIMWI0VUVEcDJiSDh0dzFyeEU4Sjk0ekVHVVlwVTIyM1p1dXIwQkFrMjFZdkhBY0VRNkdJODlMczJkQUV5UUdXQ3UxbEItcmw2VFlzZDRXQTg0NzI0TXpvVFh4N1JhM2UzTkRKSQ?oc=5",
+      "decisao": "rejeitado",
+      "motivo": "Não foi possível resolver para uma URL editorial de domínio confiável."
+    },
+    {
+      "origem": "google-news",
       "titulo": "Copa do Mundo Feminina de 2027 pode movimentar R$ 8,8 bilhões no Brasil - Olimpíada Todo Dia",
       "fonte": "Olimpíada Todo Dia",
       "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQdU56VGJVRWQ5OFdlemdIUWlfTGxWc2JWaTNLVGlETHVNSTh4NGQyTmhnTWhVamdob2dLMEU1OWw4M1o1Uk1jSlh4QmYzMThRc0gwbmFPNllDVVRNM3poMXB3REpsVkYya2tFWXdqOFpOWWFadzhoMzFfXzJlSGpkSjNuY2ZZQndHQUlwVEk0bE1pckJrcnp2S3NYaw?oc=5",
@@ -253,6 +245,22 @@
       "titulo": "Copa Feminina 2027 no Brasil tem R$ 8,8 bi em jogo. Quem vai faturar fora de campo? - InvesTalk",
       "fonte": "InvesTalk",
       "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQMVNIQ3k3OF84VTVIYmlZWE93Z2lJY3dFeVh3ekZGcGVtakxPeGxDd2QxalhPVGZPa3ItTkxSOGVsS2g0Sjdua3RsVmwxbDF2UDY0R0ZuT3R1NDJrMVlUbHRXYi1FWE51MVoxUmdVX2lHd1Y2SkRDZG9Nc29hbndxUS1acGlzc2dnc0ZlbzlIM0JfeDZ1endyTmZjYXF3T0pfRjJsOHVOZzRBWlluT2Ytbm1RYWlMUlJ1Um5Na1l6RXVjQ3M?oc=5",
+      "decisao": "rejeitado",
+      "motivo": "Não foi possível resolver para uma URL editorial de domínio confiável."
+    },
+    {
+      "origem": "google-news",
+      "titulo": "Fifa abre venda de novos ingressos para os 64 jogos da Copa Feminina de 2027 - A Crítica de Campo Grande",
+      "fonte": "A Crítica de Campo Grande",
+      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNTUUwdkdKTjh4U0xWaVVEcVZMNFNhTk1VYXBYU3JqamVjYnp4NHhmTWI2U3h5dFoyME15Y2N3Sl9zV3hHMVFfdFpFYlBNZDBUZ3JHeUVKSm1MX3EzVU5qMFcwY3lmVFFhRzd1enZ0a0haNERCRlVJMkJhYjgzNGh0ZUNJWTBSN2Fo?oc=5",
+      "decisao": "rejeitado",
+      "motivo": "Não foi possível resolver para uma URL editorial de domínio confiável."
+    },
+    {
+      "origem": "google-news",
+      "titulo": "Ingressos da Copa Feminina 2027: venda geral em 21/12 - Revista Oeste",
+      "fonte": "Revista Oeste",
+      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOTGpqa1FDbXVwdkt6X1Zsa3VJUEZqSlVTejR6Mi1idDk1azBzOWthdkdEZVVlWS1FeDlPaDktYlNmMkpwOGdyV24zYUttdTZZWDlrWFlMRjR0OXRSREtLMlpfdW9LSFpnbFdDSGFXRnBhZEJyQlg0NEJFT18zcUhkVkd6QWFlMTJ6TFJkdk9B?oc=5",
       "decisao": "rejeitado",
       "motivo": "Não foi possível resolver para uma URL editorial de domínio confiável."
     },
@@ -282,9 +290,9 @@
     },
     {
       "origem": "google-news",
-      "titulo": "Copa Feminina 2027: Sejus terá 8 ações de direitos humanos no DF, com ponto de ajuda no estádio - soubrasilia.com",
-      "fonte": "soubrasilia.com",
-      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPenZEZ092MHN5UWV0NGFSb2pYMVRSOVk4VC16NGNUVGs1eFZyeklCejJKUG5oSF9nNGxoUF9MMGFYa3hXbEVCWWowOGluaEFGRkFvbFUwY0VJVlhXb19xNUxhbjgySTJ2Xzc5SWdnTHN0TEMyel82ZXo0Yl9tbXBqWlZla3pCYU9yM3BoQUJn?oc=5",
+      "titulo": "Estádios da Copa Feminina de 2027 terão gramados híbridos com apoio financeiro da Fifa - A Crítica de Campo Grande",
+      "fonte": "A Crítica de Campo Grande",
+      "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQY0lHVVhwXzRKY2ZjTkt6YmhRQ0R1MVdPNE14ZjhIanVqMFdKV3NhWWpxdUppMDRVcGdyczNia0ZPQ3VwNTBxckR1YU4ySGIxblpSNVFoc256NllZSThJVzRUYnhBZm5HLUFOQXFJSjFheDZqMnM1LVZTcF9BNUU0X0dfcksydUlXbkJzZXRaZi1fZUNhMl96V1htQVBGbVY3RnJNZUw5NFBNM2Z0a1Q0MjROakZvSzJXTU1TRnhzQUhLYUU?oc=5",
       "decisao": "rejeitado",
       "motivo": "Não foi possível resolver para uma URL editorial de domínio confiável."
     },
@@ -306,6 +314,14 @@
     },
     {
       "origem": "google-news",
+      "titulo": "Venha conhecer as 8 cidades-sede da Copa do Mundo Feminina da FIFA Brasil 2027.\n#FIFAWomensWorldCupBrazil2027 #visitbrazil #seleçãofeminina - Facebook",
+      "fonte": "Facebook",
+      "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxQMFNONEVyNDRyR0U2eXFFSzIycEh5MnQ4ckRiQXBQcmhRTGlpN1JFVVNPUGRpeHBNT2lLSWtjbjVkc295Q2Z2cFU5b1JUaG5BSW00bDJCQy03d1JzWVRNYXdSVlM4T29qdnF0SHpoc2YwNnpMRWR5MzR6dEhWUHFSVFhWeE5HUEprMTkyNWpBcW9yb2NwLTk3bFJCcEtHcVVSSEtIYzRZRHBLYVVtTEtZTTROZnN0YmllcDF3M1NSTGFQZFVYODktcnBhQU45NGtuRWlqVGlVOElRblBEUTFr?oc=5",
+      "decisao": "rejeitado",
+      "motivo": "Não foi possível resolver para uma URL editorial de domínio confiável."
+    },
+    {
+      "origem": "google-news",
       "titulo": "Copa do Mundo Feminina 2027: em quais cidades serão realizados os jogos? - Hora Brasil",
       "fonte": "Hora Brasil",
       "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNOC1OMWktUDA2cTBDclIzVC1aZ2dLUGpzbUU4YlUwSjZkdVBaQVBWYm9NSFE2UFgzdFhxWktuUVVNVFJyUkdvT3h1Q2ZWWkZiLXJoWUhvUmtGZUFJMUlSYkgwSzdueTFjZDd1S3pRby1aS1hqSmpheWc2TXFvUW5nYzNKSjZwTjZfSnI2SmJ3NXUtMTFZUENOWmRBNnQ2emdrS0xidTRMb0dvdnc4OVVWWjVR?oc=5",
@@ -322,9 +338,17 @@
     },
     {
       "origem": "google-news",
-      "titulo": "Venha conhecer as 8 cidades-sede da Copa do Mundo Feminina da FIFA Brasil 2027.\n#FIFAWomensWorldCupBrazil2027 #visitbrazil #seleçãofeminina - Facebook",
-      "fonte": "Facebook",
-      "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxQMFNONEVyNDRyR0U2eXFFSzIycEh5MnQ4ckRiQXBQcmhRTGlpN1JFVVNPUGRpeHBNT2lLSWtjbjVkc295Q2Z2cFU5b1JUaG5BSW00bDJCQy03d1JzWVRNYXdSVlM4T29qdnF0SHpoc2YwNnpMRWR5MzR6dEhWUHFSVFhWeE5HUEprMTkyNWpBcW9yb2NwLTk3bFJCcEtHcVVSSEtIYzRZRHBLYVVtTEtZTTROZnN0YmllcDF3M1NSTGFQZFVYODktcnBhQU45NGtuRWlqVGlVOElRblBEUTFr?oc=5",
+      "titulo": "Sorteio da Copa do Mundo Feminina 2027: horário, seleções e onde assistir - InfoMoney",
+      "fonte": "InfoMoney",
+      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPckczdmtUT3hhdGFOeVhKRUFuTVBSa19DcDVaOXplNkNwVm1lc0U5NHJKNkhvUUhFOHZrZWFnV2FDNUlkbGpVODNFemhLVklxS0pwcGFPcFE5SzV5S1FOVkpWV21GM2YzblVYeXNVVEItNU1RMENHWDlmTm5SQVoycks3T2IzYmFWT0JjYXJhWnZxMU5fWHZUalpmb2tNNXFSRFBLYndHVEV4N2V2cVRr0gG0AUFVX3lxTE9FSXNweVNDUndVcjR1bTNtcDB0OGdRZWZpQWZPeWFsUlhwcEVnVGtSZkJuSTQ1VXZNQ1VtSWdIcDNkbElfUHBENnB4UGdZZGJscmNiMG9mUENiYmdGSmIyZnoyQXRGZS1VVlNmbDV6Qnh5LVg4MzgxWUl2dU9JMmNrYTYzUUdVUWlycHRwRm1pWDNtV3pEWWpxUTdMWlJjMzFCeGgxLUVhYU1kbV9EdjlMR3luLQ?oc=5",
+      "decisao": "rejeitado",
+      "motivo": "Não foi possível resolver para uma URL editorial de domínio confiável."
+    },
+    {
+      "origem": "google-news",
+      "titulo": "Isenções para a Copa Feminina de 2027 chegam à Presidência; entenda o que está em jogo - Site GLP4",
+      "fonte": "Site GLP4",
+      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPU3VNNGxyVFFZQklZS2o4RGlkNDhiUmUzSk1qTXBRREVkTGo4REN0X1FQOEtnSnAxU1NyUkZQSWtjVFdsZ2R3czJtVER4eGtkWTJaS2EtdEJTSU9jNVJGVGJwaGRyeXdBYlgwVDRaYmFlME5jeHZHYUZvcXJ1bW9KbVNKN0FYSEdOcW9GMGUyR2xodFkxb1U1WEI2emQ2N2l1bDFfcjl4Y002Q3BVaVVZ?oc=5",
       "decisao": "rejeitado",
       "motivo": "Não foi possível resolver para uma URL editorial de domínio confiável."
     },
@@ -354,6 +378,14 @@
     },
     {
       "origem": "google-news",
+      "titulo": "FIFA autoriza presença de Zanara, mascote oficial da Copa do Mundo Feminina 2027, na final da Copa Maria Bonita Petrobras - al1.com.br",
+      "fonte": "al1.com.br",
+      "url": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxNdEo2U3NlYl9yYS1YVmVDMXpvYlNRNFQ3eFNzUHFKT0pMbkVMbUVaTEk5RHZ1endrUE9jWERJOHVKSk02Wk5jbUV1akVyY01rR3UzVHQ3Y1hSbk85NDkwYUFncWl6NEhvZ0ZMdG1WMmRiWVJZaGJKMmZ2MzBUUUQtRTFtMnFNZmJGZHJaeHRZNUNkZmhMLTdUbTJETEVCVExjUXdzRkYwZFczcGJpcnFCQWJ2ZW1UMTBHZXZVMlR3NHR4WmpLOXJ0VlhvTUVxWmdqWnhlNW1oR0V4WkVienVhY2lkSzNVNlIwb0cxaXd6aDR4d0VlSXc?oc=5",
+      "decisao": "rejeitado",
+      "motivo": "Não foi possível resolver para uma URL editorial de domínio confiável."
+    },
+    {
+      "origem": "google-news",
       "titulo": "Fifa abre venda geral de ingressos para a Copa do Mundo Feminina de 2027 - Band",
       "fonte": "Band",
       "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxOSFU1TkhrMGNNSHlpTktoa0M5TzJKNkJ5eWd0bm9zd0pURnIxM0JyUTdwTlZzQzFGNEp6aUVCUEZPR0Y3dTRtel9aWWFWT0lOR0E1dUVZWmJQVEdjMGlsZGlRYU9JXzRBWEdjQTVQZURGaTlpYVpHWS10XzRPb0lUU0VJeDBjSnp4YWdkTTNuZUxiQlVtWmc0THVMNW5XOWNRWERUX3VXS2ZTVzJuOWJ5enJsWUdTT0U4b0FKZDhVS1BSUkVzTEM2ejl4YXZUbGVjeTVWWHpLM1pNSDlBd0dZd3BXUTI5dnpq?oc=5",
@@ -362,9 +394,17 @@
     },
     {
       "origem": "google-news",
-      "titulo": "Remo recebe representante da seleção sul-coreana de olho na Copa de 2027 - DOL",
-      "fonte": "DOL",
-      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxObzhjRTlnaEIySjVnSGNvZ0ZmU3hzY2JGRmVCWnlWcnhrcjJ6c3dRMS0yc2g2Qk9oV2Q3QjUxOFdfLWh0Nl9qMXk1ZUFqYk5fRE9mVVY5MFpkR1VFZnFPcHVJRHl4aXFmM2RUWHdKVDJkYVNaemZMLWY3WDVtWm1yRUxuSzU4QXhpZmNhcjVUaUpCMVEzSW41LUhxTnRmX1NUMExBX2hBb2RYallGUW1CTNIBuAFBVV95cUxOMVBrTlQ2dUIzWnFoaUc4ekZLOFY2NlUtb29JeXkwNWNhMHZ3OHZ2WEhvMlhIZXlPQ0lQd3M1VDI5T1ZHWTMtLV9oOVFFbnlLQkVYQWgzb2RBUWlkZWtRM00ydUUzNURYcU9seTFKSjNNTzJNd014Z3BfdUhZMTg0VFJHc0tuOFE5YzV0MUs2VHRiS2hBNThOZDhTYURaNXVkeGpyajVmS2ROdlhxV0xWZHBXSHd2ZUxY?oc=5",
+      "titulo": "Copa do Mundo Feminina tem novo lote de ingressos para todos os 64 jogos - Olimpíada Todo Dia",
+      "fonte": "Olimpíada Todo Dia",
+      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQQ00yajZsQ1oyM2ZjZ1c0MmN2cVVSUzVWVUN0bXBpNFBNLTZuLVp3eTNHSlVrckNXZmpnS2p1RnZmV1JzVUZyeUJ2cGlpUFhGWGxTT2JpXzhOaVRaMjIxUEhsZmtQN2ptTi10YW5ENmp2TThjZVhOWGpfaTJtaGFmN1JQV2oxOEZTOVRUbG9pcHk3bkk?oc=5",
+      "decisao": "rejeitado",
+      "motivo": "Não foi possível resolver para uma URL editorial de domínio confiável."
+    },
+    {
+      "origem": "google-news",
+      "titulo": "Copa do Mundo Feminina 2027 abre nova etapa de venda de ingressos nesta segunda - Amazonas1",
+      "fonte": "Amazonas1",
+      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNaEJIWWE1ODU4b0s1QW5IN1FmbGpnY3pPQUVUM3AwbXFjUTd3T0tEREtMcXJkSnRJbk9GMFliNUc0dFV2OGh1QW82ZHdwbmF5RHB2S2VfZGUteFNJeW9yV282N0l4Z3JjdG5LdEgwcF9ZcDdLdjVkbkhMakhSc3pMcHVlZ0FPaTE1bERVeFBIZjdrWUd4N0Y0ajJPYmp5V08yWVIxNlRIWGY?oc=5",
       "decisao": "rejeitado",
       "motivo": "Não foi possível resolver para uma URL editorial de domínio confiável."
     },
@@ -410,6 +450,14 @@
     },
     {
       "origem": "google-news",
+      "titulo": "Edital Brasilidades: Ambev prioriza a Copa Feminina 2027 - Live Marketing News",
+      "fonte": "Live Marketing News",
+      "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE5DMS1SVzhrSnhrVWg5QXZWcmVBU0Z1Z1BHWnJzR295SnhRSzh6NGdTVldsRnY1ckZQcG1Za190UkREaGlDanBEYVA0ZGtrZ3FoeHlFMDhTYk1kUm1rQkNYM01rUUdFUm00bkpjMi1scUJ6Ti0zNkE4c2o2NGZKZw?oc=5",
+      "decisao": "rejeitado",
+      "motivo": "Não foi possível resolver para uma URL editorial de domínio confiável."
+    },
+    {
+      "origem": "google-news",
       "titulo": "Brasil conhece hoje os rivais da Copa Feminina de 2027 - O Cafezinho",
       "fonte": "O Cafezinho",
       "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPdEdLQVJ3Z0gyejA2RlBUNTZtSmk4dGg3bVMwNlQ0N3RhdEp5ak9pM3YteTNqV0N1VlB6YUt0YXVYbld0TzFYMGFlTjBFTWRwZHFKTWNCZVdNUGx4eUgwSS02cnM4MkgtNzZfQ1g0MnJubk1CcXVJTGp3bnNVNTFmbm80TEZobUxZc0VvSUNwaGNUWFFubmtuZtIBngFBVV95cUxQeWJDY3pSQlpaUGM0blFDVGQ5d1A1X2dxRzUxYmlGYVRBM1RPUVlVUFpHTXdCak56NXBDRTF0aEJ1a2ZzNW1zRkFwb1M2Mll3UDRtZkFTNmwtMzJNZ243MTNnODdYSHl2T1kyOTNDbXRyMXZqeG5MWEJKLTVPMWhNeXlJMjNVeFVCX1gtdzdHOWdEOE5tVnR3S1NrRFF2dw?oc=5",
@@ -437,6 +485,14 @@
       "titulo": "BH inicia preparativos para Copa do Mundo Feminina; veja datas e quando Brasil pode jogar no Mineirão - Diário do Comércio",
       "fonte": "Diário do Comércio",
       "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9wRVVhWlE4Q1NlVWtHRERxVGhGeXVhdFRPc2dyUmtvUDA4TjY0cXVGVGhjWHlud011cDdoOVFOc2ptbUdwMmpaWDVNSTVhd3hNUlBRajBWcjBaZ01BYnJjcDRhVkxCVUVleDVVdFlRN24?oc=5",
+      "decisao": "rejeitado",
+      "motivo": "Não foi possível resolver para uma URL editorial de domínio confiável."
+    },
+    {
+      "origem": "google-news",
+      "titulo": "Copa Feminina 2027: Sejus terá 8 ações de direitos humanos no DF, com ponto de ajuda no estádio - soubrasilia.com",
+      "fonte": "soubrasilia.com",
+      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPenZEZ092MHN5UWV0NGFSb2pYMVRSOVk4VC16NGNUVGs1eFZyeklCejJKUG5oSF9nNGxoUF9MMGFYa3hXbEVCWWowOGluaEFGRkFvbFUwY0VJVlhXb19xNUxhbjgySTJ2Xzc5SWdnTHN0TEMyel82ZXo0Yl9tbXBqWlZla3pCYU9yM3BoQUJn?oc=5",
       "decisao": "rejeitado",
       "motivo": "Não foi possível resolver para uma URL editorial de domínio confiável."
     },
@@ -514,17 +570,17 @@
     },
     {
       "origem": "google-news",
-      "titulo": "Policiais da Bahia recebem um treinamento para operar um equipamento de combate a drones não autorizados. A tecnologia será utilizada para reforçar a segurança durante as festas populares e a Copa do Mundo Feminina da Fifa 2027. O sistema foi doad - Instagram",
-      "fonte": "Instagram",
-      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBrOTEwWXFpOF9Ecnd4VHo0N1JEWWh2Q3FfTF9rZjR4MmRxZ3F6ZzhJUEI5aEhKLS1vVGdLT2gtVFl3MkFFcnZkUElDbXJyenljSUE?oc=5",
+      "titulo": "Salvador será sede da Copa do Mundo Feminina 2027 e entra no top 25 global - bra1.com.br",
+      "fonte": "bra1.com.br",
+      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQdTBNbkpOVElXNDdNOTB3TmFwM1p1dnZiSHNwcEx4Q21CaDR2U2I2dURqOGVKM2JmdW9Wc2FQaUFoa0NYMGpOY2xTNWk1ckpjcFEzQmVXX1lQVU9ETm5oR0lNZGNFZXl3LTRfSXVGZ0ZWempCV3B3M1NpWTRZMHNNNmJNVnNzWFI5bXJzdmdUMGxGLVpESjN5azlISlgwZzZZUnI0U3psUWU2TVNlTnVuVDJ2TnM?oc=5",
       "decisao": "rejeitado",
       "motivo": "Não foi possível resolver para uma URL editorial de domínio confiável."
     },
     {
       "origem": "google-news",
-      "titulo": "Salvador será sede da Copa do Mundo Feminina 2027 e entra no top 25 global - bra1.com.br",
-      "fonte": "bra1.com.br",
-      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQdTBNbkpOVElXNDdNOTB3TmFwM1p1dnZiSHNwcEx4Q21CaDR2U2I2dURqOGVKM2JmdW9Wc2FQaUFoa0NYMGpOY2xTNWk1ckpjcFEzQmVXX1lQVU9ETm5oR0lNZGNFZXl3LTRfSXVGZ0ZWempCV3B3M1NpWTRZMHNNNmJNVnNzWFI5bXJzdmdUMGxGLVpESjN5azlISlgwZzZZUnI0U3psUWU2TVNlTnVuVDJ2TnM?oc=5",
+      "titulo": "Policiais da Bahia recebem um treinamento para operar um equipamento de combate a drones não autorizados. A tecnologia será utilizada para reforçar a segurança durante as festas populares e a Copa do Mundo Feminina da Fifa 2027. O sistema foi doad - Instagram",
+      "fonte": "Instagram",
+      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBrOTEwWXFpOF9Ecnd4VHo0N1JEWWh2Q3FfTF9rZjR4MmRxZ3F6ZzhJUEI5aEhKLS1vVGdLT2gtVFl3MkFFcnZkUElDbXJyenljSUE?oc=5",
       "decisao": "rejeitado",
       "motivo": "Não foi possível resolver para uma URL editorial de domínio confiável."
     },
@@ -546,6 +602,14 @@
     },
     {
       "origem": "google-news",
+      "titulo": "Bruno Reis comenta Salvador como sede de 7 jogos da Copa Feminina 2027 - Bahia Notícias",
+      "fonte": "Bahia Notícias",
+      "url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxNLVJYckx2MEJaaGg3cFJWaDFGN25qU0RGOE1qdnU4YW1GaF9ncW1MTDZneC1RZDk3OHhBZ1BKNEp5eXVsT244dW45ZFhoazlyZ2g3SGplMml6aUozaDZTanpIOGE2bmgybnpsQm1kWWRlbVFwUHJlQ25tVXg1eVd5eFRKdWV3Q2JGNnl3NS1GQ3UxZ245M2F3TnZVNi1VTC1OWjRYTXhMd194TndvU19xMjk1cWJ5bW1TMUd3UDZfM25EZzhxUzNBUG55T2x4aEtaTV9BQk5XSVdiSmFSN1BHc21ZQjFjaDVyM3dzQ2N5RQ?oc=5",
+      "decisao": "rejeitado",
+      "motivo": "Não foi possível resolver para uma URL editorial de domínio confiável."
+    },
+    {
+      "origem": "google-news",
       "titulo": "Copa do Mundo Feminina da FIFA Brasil 2027: SSPDS promove reunião de planejamento para jogos em Fortaleza - Governo do Estado do Ceará",
       "fonte": "Governo do Estado do Ceará",
       "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxPakU3VUVMakJidVpKNFlfMmVrR2V3ZDVLbzNSRmtoS1RheENQenB4U0NpNnNieXlNRHQ3Sy1oOEdFbVBzN2VkRGVKT05qa0l5bXkxZnJJZDRCRnJfTlo0aW5ybVp1bk5kQTJ3MVJ5anVWSDNyV2ZySlZGTThMa05CSmI1UlZsTHFnTDcwOGRyX2ptQUcwN1dRMTVuTGZfTHFjMUhUNWk4c2lTSUI4Z3Z2M3dLbUNDYkcxUmFrSDRCVVZyUUlZal9Bb09GdHB2VFJxZ0k2Yw?oc=5",
@@ -554,9 +618,9 @@
     },
     {
       "origem": "google-news",
-      "titulo": "Copa do Mundo Feminina 2027: veja os jogos em Fortaleza - Revista Oeste",
-      "fonte": "Revista Oeste",
-      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNYzNKUHE4SXRmcEFZUUdKTTFpekpWZG1aU05oNkxIUmJQbWtTaTVZUlVFYnpIZm8xcXhCeXZSRUxIR2tfSFZ4Wjdld2lQSlJDM1Bfdkk0QUlwVG15alhwcG9KaDJrLWxlazBHcDhvOXl0Vnl6SERYWE0xMkJSU2N1a3gtZw?oc=5",
+      "titulo": "Copa Feminina 2027 reúne Estados Unidos e Suécia no Grupo H, conheça seleções e jogos - VAVEL.com",
+      "fonte": "VAVEL.com",
+      "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOVXMyZVktS182VGE5SzlvZEJMRG1qUS1wNkotRTIwQ081c25yWHJtR1dNZXN2XzhzZXVWcDdqRVpKSnFDNTdJYmE1b21hQXVaSFg1Nm51em4ybHJvUnhKclNZWDZfZ2Z4MUhET3NSWmN3dkR3N2ZSSnoxaWtKV0Frc2hLd1c3aTFiVlVCTDJMaklxUjJqd0tNdnZRbXQ3TUR1WHF4Wk9Ga2NoWWlGV3lxNFp4RVdVVHVaeVJTcnZFZnNjVGoxVG0w?oc=5",
       "decisao": "rejeitado",
       "motivo": "Não foi possível resolver para uma URL editorial de domínio confiável."
     },
@@ -762,14 +826,6 @@
     },
     {
       "origem": "google-news",
-      "titulo": "Bruno Reis comenta Salvador como sede de 7 jogos da Copa Feminina 2027 - Bahia Notícias",
-      "fonte": "Bahia Notícias",
-      "url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxNLVJYckx2MEJaaGg3cFJWaDFGN25qU0RGOE1qdnU4YW1GaF9ncW1MTDZneC1RZDk3OHhBZ1BKNEp5eXVsT244dW45ZFhoazlyZ2g3SGplMml6aUozaDZTanpIOGE2bmgybnpsQm1kWWRlbVFwUHJlQ25tVXg1eVd5eFRKdWV3Q2JGNnl3NS1GQ3UxZ245M2F3TnZVNi1VTC1OWjRYTXhMd194TndvU19xMjk1cWJ5bW1TMUd3UDZfM25EZzhxUzNBUG55T2x4aEtaTV9BQk5XSVdiSmFSN1BHc21ZQjFjaDVyM3dzQ2N5RQ?oc=5",
-      "decisao": "rejeitado",
-      "motivo": "Não foi possível resolver para uma URL editorial de domínio confiável."
-    },
-    {
-      "origem": "google-news",
       "titulo": "Salvador é apresentada como sede da Copa Feminina 2027 - Muita Informação",
       "fonte": "Muita Informação",
       "url": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxNWGlOVmtyM2paM3oyMGpOSk9LTjczdnRUSXlDQ01rdzdCMDVDRGl2WWNwcXcwV0NRS05NVFQ0ekR2dzktT0VzdTRIUlhhQzF1dTN1Ni1LX0xDVTZIdkppR2V3RmZPdUNPYS1oU0ZoN1JzN1YzX2pzckxkeC1UelA0aFVwODZ2bURRQ2JmcnNNam9zRHgyRS1aZGlYZDcxSWUxcmIxYy1iYmdLenNrb194a0RTcmtJdWdMbVhhVmlxN0xON2ZoRS1MYURfWnpSWjdQY2ZCV3lHWXpLeHI0cVpVMDI4QVp2WFJDVnkyaUZ3?oc=5",
@@ -799,6 +855,14 @@
       "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOMVo5SXRUQzhyVnlXVGdBMFZPNWFuMzhMeDVWMG9EOENHeEdWRkQxYTkxOTUyN2ducEpEcTZreDFrRER1c2p5NHVNSVJ0YnM4SlV2UDRPckg4R05NNGNVRVlEcEJDaFNMZkpFZkRrUGxzMEZVV25WeC03RWc5VU85Y3JwSVBCQmlKWjdfRWkzZjRpQzhxSnVla3BMbTJvZUg2SFgxYkZqNFZCLTlEaVd1bnJLODVRZFgzU1dsX1dCX1ZVbnZLS3ZTcGR5aw?oc=5",
       "decisao": "rejeitado",
       "motivo": "Não foi possível resolver para uma URL editorial de domínio confiável."
+    },
+    {
+      "origem": "google-news-trusted-source",
+      "titulo": "Retrospectiva 2026: Seleção Feminina intensifica preparação em casa para a Copa do Mundo 2027 - CBF",
+      "fonte": "CBF",
+      "url": "https://news.google.com/rss/articles/CBMiiwJBVV95cUxQcU1FcDI1b2JHejdFSmxNa0RycjhabzduSGVmM083b0k0bUJWSDRxT1R0T2xRWlJtN1pvTVI5UVQxaUh4anY0VFloVmZjV0NCRW5SXzZTZlZBZk94YXhhVFhlSGY4cTRLMFE2X3kwTlI4eHNMZFhYbjZoRE9FanVTcWhpcXJFWEtPa2dtRndPWjUtN0RRbXk1ZzhLVllRaWZPUXlXSXRVcG42MmpxWVY2NVdQY051OVVhVzNlT2NKSkFLMHJydWx2amY4VHljNGNhN1hiWkxkelNJOXVhbFFKVlUwQlc2X015bV9BU0dFNGlKUnNBQjM3WEhhR2NRcTlFd1pXQjhJMjA5VmM?oc=5",
+      "decisao": "aprovado",
+      "motivo": "Fallback v5.4: fonte confiável, título relevante, data RSS recente e não duplicado."
     },
     {
       "origem": "google-news-trusted-source",
@@ -850,6 +914,14 @@
     },
     {
       "origem": "google-news-trusted-source",
+      "titulo": "Copa do Mundo Feminina de 2027 abre venda de ingressos ao público geral - LANCE!",
+      "fonte": "LANCE!",
+      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPTHFFX24tR3RXOVpGQVJwUENJcXgtNVY5LVBlSmpUZUliRWhnOC1IQUU1ZHVubTdaNnJrS0xkZWpGQ0dPLVgxbTdYWEp0c05GNkVVdHJpQkxHaU9FTFc4TC1TM2xxMVh2YkxxUnk2VjRCM0Z1c0hiZDVKWDZBdWJ5Z1diQUd3ZUlFaDlrRWlPbWVJRVFvLWdzbjRjUktUOTg4VFIwUWpjTzctZXF4eFdzaW1zdFkwMXJtNnc?oc=5",
+      "decisao": "aprovado",
+      "motivo": "Fallback v5.4: fonte confiável, título relevante, data RSS recente e não duplicado."
+    },
+    {
+      "origem": "google-news-trusted-source",
       "titulo": "Comitê da Copa Feminina faz vistoria no Mané Garrincha nesta 4ª - Poder360",
       "fonte": "Poder360",
       "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOanhyTURjc0J0LTl4cUhOT2dwODVIcHdIOGxLcUN6VzlDeTQwd3V3NTUtSno0cFB5QUh0N2tPYklDWFpKSEJ0Qk81OVZFbE1EamRQZ1VMd29yV01ON3JacW5CUnJTUXFoZ0ZaS0N3QlpILUlfUmJsUl9oSC14ZFNtMGpsSUFPNVg0T2h3aFFmRzluVVBXYzY2U3Y5b0VGWnZQQnVUU1AxS1ljSlpB?oc=5",
@@ -871,14 +943,6 @@
       "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxNVEtHWmpnTGhmdTRpbHA5bzVYMTlMem8zbjBhMDNlcjRNck81b1U1Tk81RGVnWFptMTZQaEd6SjBOVElvMm9rMlRQMVlWMk5UTTVvdjVVb0laeE9kLUMyYjhtdzU2R1NFbEEwVFhjV0Q1TFFUaEdnYmtYRXRwNWRkUzhSbE03RElWYlk3UXFGamN1UkxoSU0waXNpdWVkaVpHZXpHMHhFX3lzN0V5WkNPQkZ1TzU4VTk0aXJ6c1FQdWsyN2RSSWh5aWFGNExUQjNtWEstQ1JCVWFGenRjU3lGRFdlOA?oc=5",
       "decisao": "aprovado",
       "motivo": "Fallback v5.4: fonte confiável, título relevante, data RSS recente e não duplicado."
-    },
-    {
-      "origem": "google-news-trusted-source",
-      "titulo": "Copa do Mundo Feminina da FIFA completa 35 anos e chega ao Brasil em 2027 - Prefeitura de Porto Alegre",
-      "fonte": "Prefeitura de Porto Alegre",
-      "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOcGsyeF9mTUdGOXlpOUJ2dWNoS0xQOVcxNlFGNEVmd0sxbVlTckJCLXFNV01pSlZMZjhpek5UQTNGX1hHMGEzQ0lWbjBuZldSUmN3aFpNNlBtZ1g4MnkzQVpHNVFsSXh2M0dwX2lIT2V1dTdocGE0dlgyX0p0d0d6a25rTWcxMkc4MWhoSDVkU0liT2dXYmdtazdSWFZ5Zk1jdmQ2bUY4eXF4YWMwM1QxUWhNV1EtaW1mdHVZ?oc=5",
-      "decisao": "rejeitado",
-      "motivo": "Notícia fora da janela de frescor (36d)."
     },
     {
       "origem": "google-news-trusted-source",
@@ -922,6 +986,14 @@
     },
     {
       "origem": "google-news-trusted-source",
+      "titulo": "Copa 2027: Tamires pede engajamento das cidades-sede para lotar estádios - UOL",
+      "fonte": "UOL",
+      "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxQUjBEaDJhLUxTUjlpVDZCUFZqX1R2UnI3aUN4LW5TeWZLcGsyWUY3cld4TTYzUXNNVXY3Tl9iX0dZVXhpd2FOWWY4a3dnbXFJLUhFd2tCeWtPZHdGQTcxWWh4MV9BRENuZWpKQW44ejVETU04VURibmg2ck1UeXFaWXlmajBuaEJjNUFFOTlaVWIwejM3UlRDaE15NFl4YVBKRThrM2hGd1V3bE52Y1RGRUpfT05ZbEFhLVRGaWJIWHplaFdnM3lGNWVoUElDUS1CdlVmRFlNUEJLRjQ?oc=5",
+      "decisao": "rejeitado",
+      "motivo": "Notícia fora da janela de frescor (127d)."
+    },
+    {
+      "origem": "google-news-trusted-source",
       "titulo": "Porto Alegre entra na contagem regressiva de um ano para a Copa do Mundo Feminina da FIFA 2027 - Prefeitura de Porto Alegre",
       "fonte": "Prefeitura de Porto Alegre",
       "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOai02VDh0bVdOUGNkRHhFSUdJcEpjZ0J2WkVzTmxBYkNwMTZPcG4wWk1pN2tiNV9JZjdRZFo3QlZuQTZIYW91S2djWnR1TkNfa2dLeTlJY1gzLWY4WTJNNWxkU3FLMEdlUk85QlZKV2wzNWk0ZFlUN1Y5cko3MFV6a2NTYW9TSXNacllvUG9tOXhBUVpRd3doZTh6ZTFJMU93c0pNRWduZUN1OGhZaEIyNm51NFZKNnVFY1Q2bHZEOHdmMVE?oc=5",
@@ -938,25 +1010,9 @@
     },
     {
       "origem": "google-news-trusted-source",
-      "titulo": "Falta 1 ano: Brasil se prepara para receber a Copa do Mundo Feminina da FIFA em 2027 - CBF",
-      "fonte": "CBF",
-      "url": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxNcXZRdmVHbEdGZ2l5bW9oVjE5eW13b09KSHdBMHVFdW9qU0ZINFR5ZUhwTHF0VmdxS3FscXdvWEU1UktOUVduQ0NaMUFDbnAwaE5kNXFsWkJfUjZTWXFPX244QXNURllvMjZRVW1WVGQ4M25KSkt1cmM4cUEydERUek0wTVljMC1xbTBmMjk4Z1pkUm94U3ZIQUw3V1pGWlN2YlpVRUlYbXcyWUtZNXVzbmQyUEZMUHd2dS1xVGVPMzV6X0tOZEVOTkRsU2syclhLQ3JkQmhuSkZEd2VsQm44S3BUODFhQ2pqZlVXNDdJZTVWM3B5Tmc?oc=5",
-      "decisao": "rejeitado",
-      "motivo": "Notícia fora da janela de frescor (181d)."
-    },
-    {
-      "origem": "google-news-trusted-source",
-      "titulo": "Copa do Mundo Feminina de 2027 abre venda de ingressos ao público geral - LANCE!",
-      "fonte": "LANCE!",
-      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPTHFFX24tR3RXOVpGQVJwUENJcXgtNVY5LVBlSmpUZUliRWhnOC1IQUU1ZHVubTdaNnJrS0xkZWpGQ0dPLVgxbTdYWEp0c05GNkVVdHJpQkxHaU9FTFc4TC1TM2xxMVh2YkxxUnk2VjRCM0Z1c0hiZDVKWDZBdWJ5Z1diQUd3ZUlFaDlrRWlPbWVJRVFvLWdzbjRjUktUOTg4VFIwUWpjTzctZXF4eFdzaW1zdFkwMXJtNnc?oc=5",
-      "decisao": "aprovado",
-      "motivo": "Fallback v5.4: fonte confiável, título relevante, data RSS recente e não duplicado."
-    },
-    {
-      "origem": "google-news-trusted-source",
-      "titulo": "Copa do Mundo Feminina 2027 abre venda geral de ingressos; veja como comprar - tmc.com.br",
-      "fonte": "tmc.com.br",
-      "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPRUx1TkNpOWo4UjJyR1JrNm9qeDZmcXl6eXdseUdpVDRVLVJaYm8zMS1MaDdkNHNFcWRPY1FVT0FPbFp2STNSQWdSQnJVSWNSSnFXdW5TcWhFRjh0TE00R0NrR1lPVVZvMEt4Rm13WUg0OFRKbWxyUC1Vc0ExNjhMT0dxakM0LWR6ck1F?oc=5",
+      "titulo": "Brasil conhece rivais da 1ª fase da Copa do Mundo Feminina de 2027 - Agência Brasil",
+      "fonte": "Agência Brasil",
+      "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQb25zUTh0NFpndjhpcWZfYlRFakllNG1PUW5GcWk1U1JiNEhzamNpTVFnbWhxX3NGcW92ZGZjZjk0bTVPX0FGV0FBb18wRXJwZDc2LU9QMW0wdzN4cElQaEw4QXk5QjV4dVdnRmNhT0RNcXFzWnA1NHJqTTA5SHBraGdIZi1hbFJoRkdEcEdpZzY0YlFvdFVOTFpLcTdzbUgyc2l1am0zMUFVdmlreDhhckdncGRvYkk5aFRBWU5MZDJHZw?oc=5",
       "decisao": "aprovado",
       "motivo": "Fallback v5.4: fonte confiável, título relevante, data RSS recente e não duplicado."
     },
@@ -1018,6 +1074,14 @@
     },
     {
       "origem": "google-news-trusted-source",
+      "titulo": "Seleção Brasileira Feminina treina em Itu nesta semana - LANCE!",
+      "fonte": "LANCE!",
+      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPaF9FS1BON0Y3Qm93TGZuaXNZd240MEkxeXlsV0VKYVY0ZncxNVRuVTVobExZNm9UNWVEbHVDalZIb3J2endwMUUxalZJX1hhWTBOVTBXdUgzbjZRNDBzYlNoN09nenEySFctT3Y3d2pRWmdsT09yYjF1M2dwVml4Wi1mZlZUVG5nNVg5UXBldU9tOFdwSXJPM0NRWjFzekc5NUZV?oc=5",
+      "decisao": "rejeitado",
+      "motivo": "Notícia fora da janela de frescor (190d)."
+    },
+    {
+      "origem": "google-news-trusted-source",
       "titulo": "Valores em jogo: quanto custa ir à Copa do Mundo Feminina? - LANCE!",
       "fonte": "LANCE!",
       "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxNOUhCX3NSMXdjWnJhYmk1NTNRb1g2RHRUcGdjS0R3el84bDZNVVBld2MxTzJwU3NXV0VjR01YYjFvWkNvTmNYaF9oTl9XR1NPcFU4UXVqWGpBVTl6MkNyQ2tjX1J2VFgybkhabWNuRTZQeVFrdFlUZ2gyYzk1WEdIT1pXemFTXzdFYmlRbmZ0NUJtR2lILUxKX3BVQW94c2FJdWVWQTRoaXNhUmVENWpXUi12ZlpGd0o4X1djZjdDVHhEZk5PUTMzNlRseU9WR0JiLWRMVw?oc=5",
@@ -1026,19 +1090,19 @@
     },
     {
       "origem": "google-news-trusted-source",
-      "titulo": "As dez maiores goleadas da história da Copa do Mundo Feminina - LANCE!",
-      "fonte": "LANCE!",
-      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQQTZvMk1JaWhxNmlvN2JRdnFMcVl4THZoTWpXWGZhX0xJZVotSXlkZlNWVDFrVFFGTUtWNTJyYmVSNEdGUUNCbW9iOGFQR1lhd1ZCMjVMbjJkWjI0dnVOVUx3WWNJZnhtVy0wTmd0bFJRQlZ0QTBHT09iQTNzTE84djFCcVdWTTdIbHB2YUZGY1Y1cDRHN1JBU0J3OTZ5cEVRNk1RNktEbXgtanU5WEFpY3k3Yjk?oc=5",
-      "decisao": "rejeitado",
-      "motivo": "Notícia fora da janela de frescor (1246d)."
-    },
-    {
-      "origem": "google-news-trusted-source",
       "titulo": "Por que Cristiane não foi convocada para disputar a Copa do Mundo feminina pela Seleção Brasileira? - LANCE!",
       "fonte": "LANCE!",
       "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNN3I3VVZGZlRxTXQ4Y2tEbHBRMWVUNU5LY19McEVhQlZ0OWRDWE1hVS1yZ0h2MldNN2gyMFc3eW8tQ3pzbDhVTmYxTEpsS295VUxOa0FCRzZfWFJ6YWwxSjlBM3dPUW5xMWdXOXptei1uU0dRZXFlbnNSbUVBSldsa1M3b0Jya3pOYnFzYnRyMW5OWjN5QXJibXdKMTFMNy1ua3lIYWlValA2LVFJQlNXVjAxYUIwX3NSWlA2VDFKU2hIbkpjNlE?oc=5",
       "decisao": "rejeitado",
       "motivo": "Notícia fora da janela de frescor (1250d)."
+    },
+    {
+      "origem": "google-news-trusted-source",
+      "titulo": "As dez maiores goleadas da história da Copa do Mundo Feminina - LANCE!",
+      "fonte": "LANCE!",
+      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQQTZvMk1JaWhxNmlvN2JRdnFMcVl4THZoTWpXWGZhX0xJZVotSXlkZlNWVDFrVFFGTUtWNTJyYmVSNEdGUUNCbW9iOGFQR1lhd1ZCMjVMbjJkWjI0dnVOVUx3WWNJZnhtVy0wTmd0bFJRQlZ0QTBHT09iQTNzTE84djFCcVdWTTdIbHB2YUZGY1Y1cDRHN1JBU0J3OTZ5cEVRNk1RNktEbXgtanU5WEFpY3k3Yjk?oc=5",
+      "decisao": "rejeitado",
+      "motivo": "Notícia fora da janela de frescor (1246d)."
     },
     {
       "origem": "google-news-trusted-source",
@@ -1055,6 +1119,22 @@
       "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxNcU1LYnM3bXNIQ2FuSDNpRGl4b01zazNIbHp0bVBSUHNXSjY4ZmlUbFZ2MVhyYlE5VXFNSndiZF9sUFF5WVpsc0g1T2tRQWJWNERycVJjMGkzdmE0RWNFTjlZb0tES21BQl9Cb3UzNTFlNTRNZThUb19kbmNsNU9oTDFBY045NldNX1o2aGdKWVAyTmtlYnk5aHJBWTBheGZ2X3YyVWdoUDQwS0RIaFJ5V3JhVjJNNVhjMXFGazlXZU9FQ3BNbS1RTVB1RFdPQ241T090U2VUTDNNZ1RoU25J?oc=5",
       "decisao": "rejeitado",
       "motivo": "Notícia fora da janela de frescor (299d)."
+    },
+    {
+      "origem": "google-news-trusted-source",
+      "titulo": "Copa 2027: veja quais serão os adversários do Brasil e o caminho até eventual final - Estadão",
+      "fonte": "Estadão",
+      "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPd1VOQmNuOE1NY25iZmtmcTNoUUltT01vVGdWamNtSFNhUVlObUhfd3VXS0YyS2VSR3FCa1hCNmZpRXpWVWNsY21qcVpuYVN4MWRWNm1aUE5qeHpuNUNsRERxT2lMNC1uU2xiem94S2JtaERlLUUxSnlHTllkdEE3cUtCdExBWld4aDRoOUREX1NRZ1cydkFHN3ZyRkYzZ1FLWHh3QnhzQ3hGbVoteTIwNzNIZlZFcmdWZHlCUF94OW1UbEo1X2fSAcsBQVVfeXFMT1dsUXRuVEpEODVTTzBxTWNPLU5UM1RsZ1RYUlUzU21OMkVyRl9GSzJXdVRQb0ZsQ0xSLVJyNy03S0ZsMkgtaXdkOXFHUHVzQzU5QW82YXRta3FoaGZUVy1HTXcwTUNYYkxWSGV2Z2EtQ04xYmlvc3M5NmJpUmNoOWZlbzlEVGJqaFZrMGpXcXpQMC1rSUNuQXRmLTFKX2RZUUVZZGN0ZGdfN3dISjJZTzJYSUFjLXMtQ2FSeTF5TzZyLUtTR2p6UWdWLTQ?oc=5",
+      "decisao": "aprovado",
+      "motivo": "Fallback v5.4: fonte confiável, título relevante, data RSS recente e não duplicado."
+    },
+    {
+      "origem": "google-news-trusted-source",
+      "titulo": "Governo abre consulta pública para construir legado da Copa de 2027 - Agência Brasil",
+      "fonte": "Agência Brasil",
+      "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQdFlQNV9FbEtLSUtLU2I2bk9JUl83QnYzVWRDLTFVbXNZU0lvTHJFVlo3cGlONnB0ZFR3UTI2aGRCMUpDVkJHUFZnV1FJUDdKYmhiSGhBVE1abk1xRUc4SmpUU0ZGWENOSnNRSE1uTG5TNDYxZENlMllFdWF0UElrZERHazc4QUxyUVh1aEJUMGJveklpbGhzb19rOUV4aGY1R0VmdzJiOHplWGIySEhMUGJOSXpNYTdQN0VrRGl0OUFURGc?oc=5",
+      "decisao": "rejeitado",
+      "motivo": "Notícia fora da janela de frescor (238d)."
     },
     {
       "origem": "google-news-trusted-source",
@@ -1181,6 +1261,14 @@
       "titulo": "Veja o calendário dos jogos da Copa do Mundo de 2027 por cidade-sede - Folha de S.Paulo",
       "fonte": "folha.uol.com.br",
       "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPRzNYWDdwcUtWWFhMY2piTDlkOC1PUzZHNk5CXzJmaU9Udml0NWVtTVZvcDJuRWNxQnRIZEhUYmV2WlpCVmlxOGIxWTRIeUlpWXd1N2tkUl9UWGtWZS05U1RUeXRiZ1V6RWlWZGxfcVJhUGQweGdYdy1MNWFpcjNRVkdUbDQxNHpkVVVOaVB2QldWMW9lQkprSFlUdGV3OVkxOUFNeDV6eWpBbmdXUHBlTnpIZ29zXzBLS3ZPMA?oc=5",
+      "decisao": "rejeitado",
+      "motivo": "URL editorial direta não resolvida; wrapper do Google News não será publicado."
+    },
+    {
+      "origem": "scope-gate-2026-10",
+      "titulo": "Copa 2027: veja quais serão os adversários do Brasil e o caminho até eventual final - Estadão",
+      "fonte": "estadao.com.br",
+      "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPd1VOQmNuOE1NY25iZmtmcTNoUUltT01vVGdWamNtSFNhUVlObUhfd3VXS0YyS2VSR3FCa1hCNmZpRXpWVWNsY21qcVpuYVN4MWRWNm1aUE5qeHpuNUNsRERxT2lMNC1uU2xiem94S2JtaERlLUUxSnlHTllkdEE3cUtCdExBWld4aDRoOUREX1NRZ1cydkFHN3ZyRkYzZ1FLWHh3QnhzQ3hGbVoteTIwNzNIZlZFcmdWZHlCUF94OW1UbEo1X2fSAcsBQVVfeXFMT1dsUXRuVEpEODVTTzBxTWNPLU5UM1RsZ1RYUlUzU21OMkVyRl9GSzJXdVRQb0ZsQ0xSLVJyNy03S0ZsMkgtaXdkOXFHUHVzQzU5QW82YXRta3FoaGZUVy1HTXcwTUNYYkxWSGV2Z2EtQ04xYmlvc3M5NmJpUmNoOWZlbzlEVGJqaFZrMGpXcXpQMC1rSUNuQXRmLTFKX2RZUUVZZGN0ZGdfN3dISjJZTzJYSUFjLXMtQ2FSeTF5TzZyLUtTR2p6UWdWLTQ?oc=5",
       "decisao": "rejeitado",
       "motivo": "URL editorial direta não resolvida; wrapper do Google News não será publicado."
     },
