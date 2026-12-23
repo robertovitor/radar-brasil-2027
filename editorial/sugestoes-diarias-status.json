@@ -1,7 +1,7 @@
 {
-  "cycle_id": "20261222-00",
-  "started_at": "2026-12-22T00:57:15-03:00",
-  "completed_at": "2026-12-22T00:57:44-03:00",
+  "cycle_id": "20261223-00",
+  "started_at": "2026-12-23T00:22:01-03:00",
+  "completed_at": "2026-12-23T00:22:33-03:00",
   "stage": "completed",
   "executor": "github-actions-native",
   "airtable_reads_total": 2,
@@ -15,14 +15,14 @@
       "reads": 1
     }
   ],
-  "sugestoes_lidas": 72,
+  "sugestoes_lidas": 75,
   "sugestoes_noticias_lidas": 36,
   "candidatos_publicos": 0,
   "aprovados_novos": 0,
-  "pendentes_enriquecimento": 1,
+  "pendentes_enriquecimento": 4,
   "rejeitados": 0,
   "duplicados": 0,
-  "inbox_itens_adicionados": 0,
+  "inbox_itens_adicionados": 2,
   "inbox_commit_needed": false,
   "auditoria": [
     {
@@ -33,6 +33,33 @@
       "url": "https://agencia.petrobras.com.br/w/regionais/tour-petrobras-elas-no-jogo-encerra-temporada-2026-na-capital-fluminense",
       "decisao": "pendente_enriquecimento",
       "motivo": "PENDENTE_VERIFICACAO: sugestão recebida com dados parciais; complementar e validar antes de eventual publicação."
+    },
+    {
+      "origem": "airtable",
+      "tabela": "Sugestões",
+      "record_id": "recU32GNAf6TyEygU",
+      "titulo": "Semifinais da Copa do Mundo Feminina 2027 — São Paulo (20/07) e Rio de Janeiro (21/07)",
+      "url": "https://www.gov.br/esporte/pt-br/noticias/copa-do-mundo-feminina-2027-tem-horarios-e-confrontos-definidos-nas-oito-cidades-sede-brasileiras",
+      "decisao": "pendente_enriquecimento",
+      "motivo": "PENDENTE_VERIFICACAO: sugestão recebida com dados parciais; complementar e validar antes de eventual publicação."
+    },
+    {
+      "origem": "airtable",
+      "tabela": "Sugestões",
+      "record_id": "recZAlJXI3ezqeqNs",
+      "titulo": "Início das atividades de voluntariado da Copa do Mundo Feminina 2027",
+      "url": "https://prefeitura.poa.br/secopa2027/noticias/copa-feminina-fifa-2027-abre-inscricoes-para-voluntarios-em-porto-alegre",
+      "decisao": "pendente_enriquecimento",
+      "motivo": "PENDENTE_VERIFICACAO: sugestão recebida com dados parciais; complementar e validar antes de eventual publicação."
+    },
+    {
+      "origem": "airtable",
+      "tabela": "Sugestões de Notícias",
+      "record_id": "reczMd2gh79rOmgCL",
+      "titulo": "",
+      "url": "https://www.instagram.com/reel/DgXsCKhRTCW/?lqvp=MTBid21uNjQ3c2JmNQ==",
+      "decisao": "pendente_enriquecimento",
+      "motivo": "PENDENTE_ENRIQUECIMENTO: falta título estruturado."
     }
   ],
   "observacoes_operacionais": "Leitura diária limitada a exatamente 2 GETs Airtable (1 por tabela) e até 4 PATCHes. Estados pendentes/em análise são aceitos; recusados e duplicados permanecem bloqueados. Itens com título e link entram na inbox como pendentes de validação, nunca como publicação automática. Telemetria registra o total efetivamente retornado pelas duas tabelas.",
