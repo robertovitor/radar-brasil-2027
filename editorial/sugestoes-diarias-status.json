@@ -1,7 +1,7 @@
 {
-  "cycle_id": "20261224-00",
-  "started_at": "2026-12-24T00:20:38-03:00",
-  "completed_at": "2026-12-24T00:21:07-03:00",
+  "cycle_id": "20261225-00",
+  "started_at": "2026-12-25T00:11:03-03:00",
+  "completed_at": "2026-12-25T00:11:31-03:00",
   "stage": "completed",
   "executor": "github-actions-native",
   "airtable_reads_total": 2,
@@ -15,11 +15,11 @@
       "reads": 1
     }
   ],
-  "sugestoes_lidas": 78,
+  "sugestoes_lidas": 81,
   "sugestoes_noticias_lidas": 36,
   "candidatos_publicos": 0,
   "aprovados_novos": 0,
-  "pendentes_enriquecimento": 3,
+  "pendentes_enriquecimento": 4,
   "rejeitados": 0,
   "duplicados": 0,
   "inbox_itens_adicionados": 2,
@@ -37,20 +37,29 @@
     {
       "origem": "airtable",
       "tabela": "Sugestões",
-      "record_id": "recsjZRA4a3ElXc2x",
-      "titulo": "Torneio de seleções organizado pela CBF com a Seleção Brasileira Feminina — preparação para a Copa do Mundo 2027",
-      "url": "https://www.portalnoroestepaulista.com.br/noticia/selecao-brasileira-feminina-jogara-torneio-com-quatro-selecoes-em-abril-de-2027",
+      "record_id": "recdxicmNAlw16eXS",
+      "titulo": "Supercopa Feminina 2027 — jogo de ida São Paulo x Internacional",
+      "url": "https://gazetadoesporte.com.br/noticias/temporada-feminina-2027-copa-do-mundo-brasil",
       "decisao": "pendente_enriquecimento",
       "motivo": "PENDENTE_VERIFICACAO: sugestão recebida com dados parciais; complementar e validar antes de eventual publicação."
     },
     {
       "origem": "airtable",
       "tabela": "Sugestões",
-      "record_id": "recuulJIk1NH3xK1y",
-      "titulo": "Encerramento da venda de ingressos para torcedores das seleções participantes (PMA) da Copa do Mundo Feminina 2027",
-      "url": "https://www.fifa.com/pt/tournaments/womens/womensworldcup/brazil-2027/articles/copa-do-mundo-feminina-2027-ingressos-pma",
+      "record_id": "rec4Z2rzpmO6P4gLI",
+      "titulo": "Barcelona x Cruzeiro — semifinal da Copa das Campeãs Feminina da FIFA 2027",
+      "url": "https://inside.fifa.com/refereeing/news/match-officials-womens-champions-cup-miami-2027",
       "decisao": "pendente_enriquecimento",
       "motivo": "PENDENTE_VERIFICACAO: sugestão recebida com dados parciais; complementar e validar antes de eventual publicação."
+    },
+    {
+      "origem": "airtable",
+      "tabela": "Sugestões de Notícias",
+      "record_id": "reczMd2gh79rOmgCL",
+      "titulo": "",
+      "url": "https://www.instagram.com/reel/DgXsCKhRTCW/?lqvp=MTBid21uNjQ3c2JmNQ==",
+      "decisao": "pendente_enriquecimento",
+      "motivo": "PENDENTE_ENRIQUECIMENTO: falta título estruturado."
     }
   ],
   "observacoes_operacionais": "Leitura diária limitada a exatamente 2 GETs Airtable (1 por tabela) e até 4 PATCHes. Estados pendentes/em análise são aceitos; recusados e duplicados permanecem bloqueados. Itens com título e link entram na inbox como pendentes de validação, nunca como publicação automática. Telemetria registra o total efetivamente retornado pelas duas tabelas.",
