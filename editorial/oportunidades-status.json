@@ -1,7 +1,7 @@
 {
   "versao": "1.2.1",
-  "inicio": "2026-12-25T17:46:01-03:00",
-  "fim": "2026-12-25T17:47:08-03:00",
+  "inicio": "2026-12-25T22:28:07-03:00",
+  "fim": "2026-12-25T22:29:52-03:00",
   "consultas_airtable": 0,
   "queries": [
     {
@@ -146,7 +146,8 @@
     },
     {
       "hub": "https://prefeitura.rio/esporte/",
-      "resultados": 0
+      "resultados": 0,
+      "erro": "URLError:<urlopen error [Errno 111] Connection refused>"
     },
     {
       "hub": "https://womanifs.com/",
@@ -167,11 +168,12 @@
     {
       "hub": "https://www.gov.br/esporte/pt-br/acoes-e-programas-1/acoes-e-programas",
       "resultados": 0,
-      "erro": "HTTPError:HTTP Error 401: Unauthorized"
+      "erro": "URLError:<urlopen error [Errno 101] Network is unreachable>"
     },
     {
       "hub": "https://www.gov.br/esporte/pt-br/noticias",
-      "resultados": 6
+      "resultados": 0,
+      "erro": "URLError:<urlopen error [Errno 101] Network is unreachable>"
     },
     {
       "hub": "https://fortaleza.ce.gov.br/noticias/categoria/esporte-e-lazer",
@@ -184,7 +186,8 @@
     },
     {
       "hub": "https://prefeitura.sp.gov.br/web/esportes",
-      "resultados": 6
+      "resultados": 0,
+      "erro": "HTTPError:HTTP Error 403: Forbidden"
     },
     {
       "hub": "https://prefeitura.pbh.gov.br/esportes",
@@ -206,17 +209,22 @@
       "erro": "HTTPError:HTTP Error 403: Forbidden"
     }
   ],
-  "urls_avaliadas": 40,
-  "oportunidades_validas_na_execucao": 27,
+  "urls_avaliadas": 38,
+  "oportunidades_validas_na_execucao": 23,
   "adicionadas": 0,
   "atualizadas": 3,
   "total_arquivo": 112,
   "erros": [
-    "hub:https://www.gov.br/esporte/pt-br/acoes-e-programas-1/acoes-e-programas:HTTPError:HTTP Error 401: Unauthorized",
+    "hub:https://prefeitura.rio/esporte/:URLError:<urlopen error [Errno 111] Connection refused>",
+    "hub:https://www.gov.br/esporte/pt-br/acoes-e-programas-1/acoes-e-programas:URLError:<urlopen error [Errno 101] Network is unreachable>",
+    "hub:https://www.gov.br/esporte/pt-br/noticias:URLError:<urlopen error [Errno 101] Network is unreachable>",
     "hub:https://fortaleza.ce.gov.br/noticias/categoria/esporte-e-lazer:HTTPError:HTTP Error 503: Service Unavailable",
+    "hub:https://prefeitura.sp.gov.br/web/esportes:HTTPError:HTTP Error 403: Forbidden",
     "hub:https://prefeitura.pbh.gov.br/esportes:HTTPError:HTTP Error 404: Not Found",
     "hub:https://cepe.usp.br/courses/:HTTPError:HTTP Error 500: Internal Server Error",
     "hub:https://www.guiafutfem.com.br/eventos/25-12-2026/24-05-2027:HTTPError:HTTP Error 403: Forbidden",
+    "page:https://fenapaf.org.br/curso-integridade-futebol:URLError:<urlopen error timed out>",
+    "page:https://prefeitura.rio/cidade/a-um-ano-da-copa-futebol-feminino-ja-e-realidade-em-projetos-da-secretaria-municipal-de-esportes:URLError:<urlopen error [Errno 111] Connection refused>",
     "page:https://www.cbf.com.br/cbfacademy/pt-br/cursos/73-caracteristicas-do-treinamento-do-futebol-feminino-no-brasil:HTTPError:HTTP Error 404: Not Found"
   ],
   "isolamento": {
