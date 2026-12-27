@@ -1,7 +1,7 @@
 {
-  "cycle_id": "20261226-00",
-  "started_at": "2026-12-26T00:04:53-03:00",
-  "completed_at": "2026-12-26T00:05:27-03:00",
+  "cycle_id": "20261227-15",
+  "started_at": "2026-12-27T15:18:43-03:00",
+  "completed_at": "2026-12-27T15:19:04-03:00",
   "stage": "completed",
   "executor": "github-actions-native",
   "airtable_reads_total": 2,
@@ -15,7 +15,7 @@
       "reads": 1
     }
   ],
-  "sugestoes_lidas": 85,
+  "sugestoes_lidas": 92,
   "sugestoes_noticias_lidas": 36,
   "candidatos_publicos": 0,
   "aprovados_novos": 0,
@@ -37,11 +37,11 @@
     {
       "origem": "airtable",
       "tabela": "Sugestões",
-      "record_id": "recK9kvk2yep8QzVA",
-      "titulo": "Tour Taça Feminina",
-      "url": "https://www.instagram.com/p/DhYpV_OCuYT/?gwpx=MXJhOGE1ZHhwaGdvZQ==",
+      "record_id": "recRRnV3pUFfbuxyW",
+      "titulo": "Exposição \"Art of the Draw\" (Visa) — últimos dias, até 10/01/2027, Galeria Caribé, São Paulo",
+      "url": "https://usa.visa.com/about-visa/newsroom/press-releases.releaseId.23206.html",
       "decisao": "pendente_enriquecimento",
-      "motivo": "PENDENTE_ENRIQUECIMENTO: sugestão recebida com dados parciais; complementar/validar antes da publicação."
+      "motivo": "PENDENTE_VERIFICACAO: sugestão recebida com dados parciais; complementar e validar antes de eventual publicação."
     }
   ],
   "observacoes_operacionais": "Leitura diária limitada a exatamente 2 GETs Airtable (1 por tabela) e até 4 PATCHes. Estados pendentes/em análise são aceitos; recusados e duplicados permanecem bloqueados. Itens com título e link entram na inbox como pendentes de validação, nunca como publicação automática. Telemetria registra o total efetivamente retornado pelas duas tabelas.",
