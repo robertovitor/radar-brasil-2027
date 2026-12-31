@@ -1,7 +1,7 @@
 {
   "versao": "1.2.1",
-  "inicio": "2026-12-30T21:38:36-03:00",
-  "fim": "2026-12-30T21:39:49-03:00",
+  "inicio": "2026-12-31T05:10:25-03:00",
+  "fim": "2026-12-31T05:11:53-03:00",
   "consultas_airtable": 0,
   "queries": [
     {
@@ -38,10 +38,10 @@
     },
     {
       "query": "\"futebol feminino\" summit congresso workshop inscrições Brasil 2026 2027",
-      "resultados": 1,
+      "resultados": 0,
       "motores": {
         "duckduckgo": 0,
-        "bing_rss": 1
+        "bing_rss": 0
       }
     },
     {
@@ -184,8 +184,7 @@
     },
     {
       "hub": "https://prefeitura.sp.gov.br/web/esportes",
-      "resultados": 0,
-      "erro": "HTTPError:HTTP Error 403: Forbidden"
+      "resultados": 6
     },
     {
       "hub": "https://prefeitura.pbh.gov.br/esportes",
@@ -202,25 +201,24 @@
       "erro": "HTTPError:HTTP Error 500: Internal Server Error"
     },
     {
-      "hub": "https://www.guiafutfem.com.br/eventos/30-12-2026/29-05-2027",
+      "hub": "https://www.guiafutfem.com.br/eventos/31-12-2026/30-05-2027",
       "resultados": 0,
       "erro": "HTTPError:HTTP Error 403: Forbidden"
     }
   ],
   "urls_avaliadas": 40,
-  "oportunidades_validas_na_execucao": 27,
+  "oportunidades_validas_na_execucao": 26,
   "adicionadas": 0,
-  "atualizadas": 3,
+  "atualizadas": 26,
   "total_arquivo": 112,
   "erros": [
     "hub:https://www.gov.br/esporte/pt-br/acoes-e-programas-1/acoes-e-programas:HTTPError:HTTP Error 401: Unauthorized",
     "hub:https://fortaleza.ce.gov.br/noticias/categoria/esporte-e-lazer:HTTPError:HTTP Error 503: Service Unavailable",
-    "hub:https://prefeitura.sp.gov.br/web/esportes:HTTPError:HTTP Error 403: Forbidden",
     "hub:https://prefeitura.pbh.gov.br/esportes:HTTPError:HTTP Error 404: Not Found",
     "hub:https://cepe.usp.br/courses/:HTTPError:HTTP Error 500: Internal Server Error",
-    "hub:https://www.guiafutfem.com.br/eventos/30-12-2026/29-05-2027:HTTPError:HTTP Error 403: Forbidden",
-    "page:https://fenapaf.org.br/curso-integridade-futebol:URLError:<urlopen error timed out>",
-    "page:https://www.cbf.com.br/cbfacademy/pt-br/cursos/73-caracteristicas-do-treinamento-do-futebol-feminino-no-brasil:HTTPError:HTTP Error 404: Not Found"
+    "hub:https://www.guiafutfem.com.br/eventos/31-12-2026/30-05-2027:HTTPError:HTTP Error 403: Forbidden",
+    "page:https://www.cbf.com.br/cbfacademy/pt-br/cursos/73-caracteristicas-do-treinamento-do-futebol-feminino-no-brasil:HTTPError:HTTP Error 404: Not Found",
+    "page:https://www.gov.br/esporte/pt-br/acesso-a-informacao/institucional:URLError:<urlopen error [Errno 101] Network is unreachable>"
   ],
   "isolamento": {
     "noticias": "inalterado",
